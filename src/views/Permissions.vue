@@ -32,19 +32,54 @@ const categories = ref([
     label: "Avisos",
     icon: markRaw(Announcements),
     items: [
-      { name: "Announcements.Create", label: "Criar avisos", description: "Permite criar novos avisos", enabled: false },
-      { name: "Announcements.Edit", label: "Editar avisos", description: "Permite editar avisos existentes", enabled: false },
-      { name: "Announcements.Delete", label: "Excluir avisos", description: "Permite excluir avisos", enabled: false },
+      {
+        name: "Announcements.Create",
+        label: "Criar avisos",
+        description: "Permite criar novos avisos",
+        enabled: false,
+      },
+      {
+        name: "Announcements.Edit",
+        label: "Editar avisos",
+        description: "Permite editar avisos existentes",
+        enabled: false,
+      },
+      {
+        name: "Announcements.Delete",
+        label: "Excluir avisos",
+        description: "Permite excluir avisos",
+        enabled: false,
+      },
     ],
   },
   {
     label: "Membros",
     icon: markRaw(Users),
     items: [
-      { name: "Management.View", label: "Ver membros", description: "Permite ver a lista de membros", enabled: false },
-      { name: "Management.Create", label: "Adicionar membros", description: "Permite adicionar novos membros", enabled: false },
-      { name: "Management.Edit", label: "Trocar membro de cargo", description: "Permite trocar o cargo de um membro", enabled: false },
-      { name: "Management.Dismiss", label: "Demitir membros", description: "Permite demitir membros", enabled: false },
+      {
+        name: "Management.View",
+        label: "Ver membros",
+        description: "Permite ver a lista de membros",
+        enabled: false,
+      },
+      {
+        name: "Management.Create",
+        label: "Adicionar membros",
+        description: "Permite adicionar novos membros",
+        enabled: false,
+      },
+      {
+        name: "Management.Edit",
+        label: "Trocar membro de cargo",
+        description: "Permite trocar o cargo de um membro",
+        enabled: false,
+      },
+      {
+        name: "Management.Dismiss",
+        label: "Demitir membros",
+        description: "Permite demitir membros",
+        enabled: false,
+      },
     ],
   },
 ]);
@@ -54,9 +89,24 @@ settings.disabledPanels.includes("Goals") ||
     label: "Metas",
     icon: markRaw(Goals),
     items: [
-      { name: "Goals.MyGoals", label: "Ver minhas metas", description: "Permite ver as metas próprias metas", enabled: false },
-      { name: "Goals.All", label: "Ver metas de todos", description: "Permite ver as metas de todos os membros", enabled: false },
-      { name: "Goals.Edit", label: "Gerenciar metas", description: "Permite gerenciar as metas existentes", enabled: false },
+      {
+        name: "Goals.MyGoals",
+        label: "Ver minhas metas",
+        description: "Permite ver as metas próprias metas",
+        enabled: false,
+      },
+      {
+        name: "Goals.All",
+        label: "Ver metas de todos",
+        description: "Permite ver as metas de todos os membros",
+        enabled: false,
+      },
+      {
+        name: "Goals.Edit",
+        label: "Gerenciar metas",
+        description: "Permite gerenciar as metas existentes",
+        enabled: false,
+      },
     ],
   });
 settings.disabledPanels.includes("Bank") ||
@@ -64,10 +114,30 @@ settings.disabledPanels.includes("Bank") ||
     label: "Banco",
     icon: markRaw(Money),
     items: [
-      { name: "Bank.View", label: "Ver saldo", description: "Permite ver o saldo atual", enabled: false },
-      { name: "Bank.Deposit", label: "Adicionar fundos", description: "Permite adicionar fundos", enabled: false },
-      { name: "Bank.Withdraw", label: "Retirar fundos", description: "Permite retirar fundos", enabled: false },
-      { name: "Bank.Transfer", label: "Transferir fundos", description: "Permite transferir fundos para outras pessoas", enabled: false },
+      {
+        name: "Bank.View",
+        label: "Ver saldo",
+        description: "Permite ver o saldo atual",
+        enabled: false,
+      },
+      {
+        name: "Bank.Deposit",
+        label: "Adicionar fundos",
+        description: "Permite adicionar fundos",
+        enabled: false,
+      },
+      {
+        name: "Bank.Withdraw",
+        label: "Retirar fundos",
+        description: "Permite retirar fundos",
+        enabled: false,
+      },
+      {
+        name: "Bank.Transfer",
+        label: "Transferir fundos",
+        description: "Permite transferir fundos para outras pessoas",
+        enabled: false,
+      },
     ],
   });
 settings.disabledPanels.includes("Tags") ||
@@ -75,11 +145,36 @@ settings.disabledPanels.includes("Tags") ||
     label: "Tags",
     icon: markRaw(Tag),
     items: [
-      { name: "Tags.View", label: "Ver tags", description: "Permite ver a lista de tags", enabled: false },
-      { name: "Tags.Create", label: "Adicionar tags", description: "Permite adicionar novas tags", enabled: false },
-      { name: "Tags.Assign", label: "Atribuir/Remover tags", description: "Permite atribuir/remover tags a membros", enabled: false },
-      { name: "Tags.Edit", label: "Editar tags", description: "Permite editar tags existentes", enabled: false },
-      { name: "Tags.Delete", label: "Excluir tags", description: "Permite excluir tags", enabled: false },
+      {
+        name: "Tags.View",
+        label: "Ver tags",
+        description: "Permite ver a lista de tags",
+        enabled: false,
+      },
+      {
+        name: "Tags.Create",
+        label: "Adicionar tags",
+        description: "Permite adicionar novas tags",
+        enabled: false,
+      },
+      {
+        name: "Tags.Assign",
+        label: "Atribuir/Remover tags",
+        description: "Permite atribuir/remover tags a membros",
+        enabled: false,
+      },
+      {
+        name: "Tags.Edit",
+        label: "Editar tags",
+        description: "Permite editar tags existentes",
+        enabled: false,
+      },
+      {
+        name: "Tags.Delete",
+        label: "Excluir tags",
+        description: "Permite excluir tags",
+        enabled: false,
+      },
     ],
   });
 settings.disabledPanels.includes("Presets") ||
@@ -87,9 +182,24 @@ settings.disabledPanels.includes("Presets") ||
     label: "Uniformes",
     icon: markRaw(Uniform),
     items: [
-      { name: "Presets.View", label: "Ver uniformes", description: "Permite ver a lista de uniformes", enabled: false },
-      { name: "Presets.Create", label: "Adicionar uniformes", description: "Permite adicionar novos uniformes", enabled: false },
-      { name: "Presets.Delete", label: "Excluir uniformes", description: "Permite excluir uniformes", enabled: false },
+      {
+        name: "Presets.View",
+        label: "Ver uniformes",
+        description: "Permite ver a lista de uniformes",
+        enabled: false,
+      },
+      {
+        name: "Presets.Create",
+        label: "Adicionar uniformes",
+        description: "Permite adicionar novos uniformes",
+        enabled: false,
+      },
+      {
+        name: "Presets.Delete",
+        label: "Excluir uniformes",
+        description: "Permite excluir uniformes",
+        enabled: false,
+      },
     ],
   });
 settings.disabledPanels.includes("Perks") ||
@@ -97,7 +207,12 @@ settings.disabledPanels.includes("Perks") ||
     label: "Vantagens",
     icon: markRaw(Star),
     items: [
-      { name: "Perks", label: "Adquirir vantagens", description: "Permite adquirir vantagens do grupo", enabled: false },
+      {
+        name: "Perks",
+        label: "Adquirir vantagens",
+        description: "Permite adquirir vantagens do grupo",
+        enabled: false,
+      },
     ],
   });
 settings.disabledPanels.includes("Webhooks") ||
@@ -105,8 +220,18 @@ settings.disabledPanels.includes("Webhooks") ||
     label: "Registros do Baú",
     icon: markRaw(Chest),
     items: [
-      { name: "Webhooks.View", label: "Ver registros", description: "Permite ver os registros do baú", enabled: false },
-      { name: "Webhooks.Edit", label: "Editar webhooks", description: "Permite editar os links dos registros", enabled: false },
+      {
+        name: "Webhooks.View",
+        label: "Ver registros",
+        description: "Permite ver os registros do baú",
+        enabled: false,
+      },
+      {
+        name: "Webhooks.Edit",
+        label: "Editar webhooks",
+        description: "Permite editar os links dos registros",
+        enabled: false,
+      },
     ],
   });
 
@@ -124,7 +249,9 @@ watch(selectedRole, (role) => {
             const [group, key] = path;
             if (!group || !key) return void (item.enabled = false);
             const sub = data[group];
-            item.enabled = (sub && typeof sub === "object" && key in sub && sub[key]) || false;
+            item.enabled =
+              (sub && typeof sub === "object" && key in sub && sub[key]) ||
+              false;
           } else item.enabled = false;
         } else item.enabled = false;
       });
@@ -132,10 +259,14 @@ watch(selectedRole, (role) => {
 });
 
 const toggle = (categoryIndex, itemIndex) => {
-  if (categories.value[categoryIndex] && categories.value[categoryIndex].items[itemIndex]) {
+  if (
+    categories.value[categoryIndex] &&
+    categories.value[categoryIndex].items[itemIndex]
+  ) {
     const enabled = !categories.value[categoryIndex].items[itemIndex].enabled;
     categories.value[categoryIndex].items[itemIndex].enabled = enabled;
-    const path = categories.value[categoryIndex].items[itemIndex].name.split(".");
+    const path =
+      categories.value[categoryIndex].items[itemIndex].name.split(".");
     const data = permissionsData.value[selectedRole.value];
     if (data)
       if (path.length === 1) {
@@ -161,16 +292,34 @@ const save = () => {
         ? (result[role] = permissionsData.value[role])
         : (result[role] = {
             Announcements: { Create: false, Edit: false, Delete: false },
-            Management: { View: false, Create: false, Edit: false, Dismiss: false },
+            Management: {
+              View: false,
+              Create: false,
+              Edit: false,
+              Dismiss: false,
+            },
             Goals: { MyGoals: false, All: false, Edit: false },
-            Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
-            Tags: { View: false, Create: false, Assign: false, Edit: false, Delete: false },
+            Bank: {
+              View: false,
+              Deposit: false,
+              Withdraw: false,
+              Transfer: false,
+            },
+            Tags: {
+              View: false,
+              Create: false,
+              Assign: false,
+              Edit: false,
+              Delete: false,
+            },
             Presets: { View: false, Create: false, Delete: false },
             Webhooks: { View: false, Edit: false },
             Perks: false,
           });
     });
-  fetchNui("SavePermissions", { Permissions: result }).finally(() => (saveLoading.value = false));
+  fetchNui("SavePermissions", { Permissions: result }).finally(
+    () => (saveLoading.value = false),
+  );
 };
 
 onMounted(() => {
@@ -202,7 +351,9 @@ onMounted(() => {
         v-model="selectedRole"
       />
       <template v-if="selectedRole">
-        <div class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-4">
+        <div
+          class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-4"
+        >
           <Container
             v-for="(category, categoryIndex) in categories"
             class="p-4"
@@ -250,7 +401,10 @@ onMounted(() => {
           <Spinner v-if="saveLoading" class="size-5 min-w-5" />
         </Button>
       </template>
-      <Empty v-else text="Selecione um cargo acima para editar as permissões." />
+      <Empty
+        v-else
+        text="Selecione um cargo acima para editar as permissões."
+      />
     </template>
   </div>
 </template>

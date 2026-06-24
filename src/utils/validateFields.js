@@ -16,7 +16,9 @@ export default function validateFields(fields) {
     if (field.value) {
       if (typeof field.value === "string") {
         const value = field.value.trim();
-        empty = field.textarea ? value === "" || value === "<p></p>" : value === "";
+        empty = field.textarea
+          ? value === "" || value === "<p></p>"
+          : value === "";
       }
     } else {
       empty = true;

@@ -76,7 +76,13 @@ useKeyboard("Escape", () => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, hover: true, grayscaleCheck: true, default: "#7826ff" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#7826ff",
+    },
     mainText: { rgb: true, default: "#ffffff" },
     currency: { variable: "currency", default: "$" },
     groups: { variable: "groups", default: {} },
@@ -107,25 +113,33 @@ onMounted(() => {
               <div
                 :class="[
                   'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-                  theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle',
                 ]"
               ></div>
               <div
                 :class="[
                   'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-                  theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle',
                 ]"
               ></div>
               <div
                 :class="[
                   'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-                  theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle',
                 ]"
               ></div>
               <div
                 :class="[
                   'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-                  theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle',
                 ]"
               ></div>
             </div>
@@ -155,11 +169,17 @@ onMounted(() => {
                 </div>
                 <div class="flex flex-col overflow-hidden">
                   <p class="text-sm text-white/50">Olá, seja bem-vindo(a)</p>
-                  <p class="font-semibold truncate">{{ settings.player.Name }}</p>
+                  <p class="font-semibold truncate">{{
+                    settings.player.Name
+                  }}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1">
-                <MenuLink :icon="Announcements" title="Avisos" name="Announcements" />
+                <MenuLink
+                  :icon="Announcements"
+                  title="Avisos"
+                  name="Announcements"
+                />
                 <MenuLink
                   v-if="settings.permissions.Management.View"
                   :icon="Users"

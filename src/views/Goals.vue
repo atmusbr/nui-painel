@@ -43,14 +43,16 @@ const toggleManage = (show) => {
     saveLoading.value = false;
     editReward.value = reward.value.toString();
     selectedItem.value = null;
-    editItems.value = Object.entries(goalsItems.value || {}).map(([key, total]) => {
-      const item = theme.value.items[key];
-      return {
-        Item: key,
-        Label: item?.Name || key,
-        Amount: Math.max(0, Number(total || 0)).toString(),
-      };
-    });
+    editItems.value = Object.entries(goalsItems.value || {}).map(
+      ([key, total]) => {
+        const item = theme.value.items[key];
+        return {
+          Item: key,
+          Label: item?.Name || key,
+          Amount: Math.max(0, Number(total || 0)).toString(),
+        };
+      },
+    );
     setTimeout(() => rewardInputRef.value?.focus?.(), 100);
   }
   showManage.value = show;
@@ -108,7 +110,9 @@ const availableItems = computed(() => {
     .map((key) => {
       if (used.has(key)) return null;
       const item = theme.value.items?.[key];
-      return item ? { Label: item.Name, Value: key, Image: itemImage(item.Index) } : null;
+      return item
+        ? { Label: item.Name, Value: key, Image: itemImage(item.Index) }
+        : null;
     })
     .filter((item) => !!item);
 });
@@ -152,7 +156,10 @@ const myProgress = computed(() => {
 
 const memberProgress = (items) => {
   const entries = Object.entries(goalsItems.value || {});
-  const total = entries.reduce((acc, [, goal]) => acc + Math.max(0, Number(goal || 0)), 0);
+  const total = entries.reduce(
+    (acc, [, goal]) => acc + Math.max(0, Number(goal || 0)),
+    0,
+  );
   if (total <= 0) return 0;
   const done = entries.reduce((acc, [key, goal]) => {
     const amount = Math.max(0, Number(items[key] || 0));
@@ -197,7 +204,9 @@ const filteredMembers = computed(() =>
 
 const detailMember = computed(() =>
   detailPassport.value !== null
-    ? members.value.find((member) => member.Player.Passport === detailPassport.value) ?? null
+    ? (members.value.find(
+        (member) => member.Player.Passport === detailPassport.value,
+      ) ?? null)
     : null,
 );
 
@@ -210,7 +219,10 @@ const detailTitle = computed(() =>
 );
 
 const detailGoals = computed(() => {
-  const items = detailPassport.value === null ? myGoalsItems.value : detailMember.value?.Items ?? {};
+  const items =
+    detailPassport.value === null
+      ? myGoalsItems.value
+      : (detailMember.value?.Items ?? {});
   return Object.entries(goalsItems.value || {}).map(([key, total]) => {
     const item = theme.value.items[key];
     const amount = Math.max(0, Number(items[key] || 0));
@@ -247,10 +259,14 @@ onMounted(() => {
       myGoalsItems.value = my.Items;
       rescued.value = my.Rescued;
       reward.value = goals.Reward;
-      goalsItems.value = Object.entries(goals.Items || {}).reduce((acc, [key, total]) => {
-        if (theme.value.items?.[key]) acc[key] = Math.max(0, Number(total || 0));
-        return acc;
-      }, {});
+      goalsItems.value = Object.entries(goals.Items || {}).reduce(
+        (acc, [key, total]) => {
+          if (theme.value.items?.[key])
+            acc[key] = Math.max(0, Number(total || 0));
+          return acc;
+        },
+        {},
+      );
       members.value = all;
     })
     .finally(() => (loading.value = false));
@@ -277,12 +293,22 @@ onMounted(() => {
       "
     >
       <template #append v-if="settings.permissions.Goals.Edit">
-        <ButtonNew :icon="Edit" text="Gerenciar Metas" @click="toggleManage(true)" />
+        <ButtonNew
+          :icon="Edit"
+          text="Gerenciar Metas"
+          @click="toggleManage(true)"
+        />
       </template>
     </PageTitle>
     <Loading v-if="loading" text="Buscando as metas." />
-    <div v-else class="flex-1 flex flex-col items-stretch gap-6 overflow-hidden">
-      <Container v-if="settings.permissions.Goals.MyGoals" class="py-4 px-6 space-y-4">
+    <div
+      v-else
+      class="flex-1 flex flex-col items-stretch gap-6 overflow-hidden"
+    >
+      <Container
+        v-if="settings.permissions.Goals.MyGoals"
+        class="py-4 px-6 space-y-4"
+      >
         <div class="flex items-center gap-4">
           <p class="font-semibold">Meu desempenho</p>
           <div class="flex-1 border-t border-white/10 border-dashed"></div>
@@ -296,16 +322,24 @@ onMounted(() => {
           </div>
         </div>
       </Container>
-      <Container v-if="settings.permissions.Goals.MyGoals" class="py-4 px-6 space-y-4">
+      <Container
+        v-if="settings.permissions.Goals.MyGoals"
+        class="py-4 px-6 space-y-4"
+      >
         <div class="flex items-center gap-4">
           <p class="font-semibold">Progresso de hoje</p>
           <div class="h-1 flex-1 overflow-hidden bg-white/10 rounded-full">
             <div
-              :class="['h-full rounded-full', theme.grayscale ? 'bg-white' : 'bg-main']"
+              :class="[
+                'h-full rounded-full',
+                theme.grayscale ? 'bg-white' : 'bg-main',
+              ]"
               :style="{ width: `${myProgress}%` }"
             ></div>
           </div>
-          <p class="w-10 min-w-10 flex items-center justify-center text-center whitespace-nowrap">
+          <p
+            class="w-10 min-w-10 flex items-center justify-center text-center whitespace-nowrap"
+          >
             {{ myProgress }}%
           </p>
           <button
@@ -362,10 +396,16 @@ onMounted(() => {
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-left flex-1">Nome</div>
           <div class="p-3 text-center w-[10%] min-w-[10%]"></div>
-          <div class="p-3 text-center w-[20%] min-w-[20%]">Progresso de hoje</div>
-          <div class="p-3 text-center w-[37%] min-w-[37%]">Desempenho semanal</div>
+          <div class="p-3 text-center w-[20%] min-w-[20%]"
+            >Progresso de hoje</div
+          >
+          <div class="p-3 text-center w-[37%] min-w-[37%]"
+            >Desempenho semanal</div
+          >
         </div>
-        <div class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="(member, index) in filteredMembers"
             class="flex items-center w-full odd:bg-white/5 odd:rounded"
@@ -378,7 +418,9 @@ onMounted(() => {
               >
               {{ member.Player.Name }}
             </div>
-            <div class="p-3 text-center text-sm w-[10%] min-w-[10%] flex items-center justify-center">
+            <div
+              class="p-3 text-center text-sm w-[10%] min-w-[10%] flex items-center justify-center"
+            >
               <button
                 :class="[
                   'flex items-center gap-2 py-1 px-2.5 rounded-md transition-colors text-xs whitespace-nowrap disabled:bg-white/10 disabled:text-white/50',
@@ -396,7 +438,10 @@ onMounted(() => {
             >
               <div class="h-1 flex-1 overflow-hidden bg-white/10 rounded-full">
                 <div
-                  :class="['h-full rounded-full', theme.grayscale ? 'bg-white' : 'bg-main']"
+                  :class="[
+                    'h-full rounded-full',
+                    theme.grayscale ? 'bg-white' : 'bg-main',
+                  ]"
                   :style="{ width: `${member.Progress}%` }"
                 ></div>
               </div>
@@ -430,7 +475,9 @@ onMounted(() => {
       @confirm="saveGoals"
       :loading="saveLoading"
     >
-      <div class="space-y-2 max-h-[33rem] overflow-hidden overflow-y-auto scrollbar-hide">
+      <div
+        class="space-y-2 max-h-[33rem] overflow-hidden overflow-y-auto scrollbar-hide"
+      >
         <Input
           ref="rewardInputRef"
           label="Recompensa"
@@ -451,7 +498,12 @@ onMounted(() => {
           :key="`update-goal-item-${item.Item}-${index}`"
         >
           <div class="flex-1">
-            <Input :label="item.Label" v-model="item.Amount" placeholder="0" number />
+            <Input
+              :label="item.Label"
+              v-model="item.Amount"
+              placeholder="0"
+              number
+            />
           </div>
           <ActionButton
             type="destroy"
@@ -469,7 +521,9 @@ onMounted(() => {
       @confirm="toggleDetail()"
       :loading="false"
     >
-      <div class="space-y-2 max-h-[33rem] overflow-hidden overflow-y-auto scrollbar-hide">
+      <div
+        class="space-y-2 max-h-[33rem] overflow-hidden overflow-y-auto scrollbar-hide"
+      >
         <Container
           v-for="(goal, index) in detailGoals"
           class="flex items-center gap-4 py-2 px-4 text-sm"

@@ -45,7 +45,10 @@ const classes = computed(() =>
       size === 'sm' ? 'py-1 px-1.5' : 'py-1.5 px-2.5',
     ]"
   >
-    <component :is="icon" :class="size === 'sm' ? 'size-3 min-w-3' : 'size-4'" />
+    <component
+      :is="icon"
+      :class="size === 'sm' ? 'size-3 min-w-3' : 'size-4'"
+    />
     <p class="text-center text-2xs text-white/50">{{ days[weekDay] }}</p>
   </div>
 </template>

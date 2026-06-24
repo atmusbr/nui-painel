@@ -18,7 +18,9 @@ const loading = ref(true);
 const deleteLoading = ref(false);
 const selectedId = ref(0);
 const tags = ref([]);
-const selectedTag = computed(() => tags.value.find((t) => t.Id == selectedId.value));
+const selectedTag = computed(() =>
+  tags.value.find((t) => t.Id == selectedId.value),
+);
 const showDelete = ref(false);
 
 const toggleDelete = (show, id) => {
@@ -70,10 +72,14 @@ onMounted(() => {
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">#</div>
           <div class="p-3 text-left flex-1">Nome</div>
-          <div class="p-3 text-center w-[20%] min-w-[20%]">Membros com a tag</div>
+          <div class="p-3 text-center w-[20%] min-w-[20%]"
+            >Membros com a tag</div
+          >
           <div class="p-3 text-center w-[15%] min-w-[15%]">Ações</div>
         </div>
-        <div class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="(tag, index) in tags"
             :key="index"
@@ -89,7 +95,9 @@ onMounted(() => {
               />
             </div>
             <div class="p-3 text-left flex-1 truncate">{{ tag.Name }}</div>
-            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{ tag.Members }}</div>
+            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{
+              tag.Members
+            }}</div>
             <div
               class="p-3 text-center w-[15%] min-w-[15%] truncate flex items-center justify-center gap-1.5"
             >
@@ -136,12 +144,18 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleteLoading"
     >
-      <div v-if="selectedTag" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selectedTag"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir a tag
-          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{
-            selectedTag.Name
-          }}</strong
+          <strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >{{ selectedTag.Name }}</strong
           >?
         </p>
       </div>

@@ -47,7 +47,12 @@ if (import.meta.env.DEV && isBrowser()) {
     police: { Name: "Polícia Civil", Hierarchy: HIERARCHY },
   };
 
-  const tag = (Id, Name, Members) => ({ Id, Name, Image: FAVICON_URL, Members });
+  const tag = (Id, Name, Members) => ({
+    Id,
+    Name,
+    Image: FAVICON_URL,
+    Members,
+  });
   const TAGS = [
     tag(1, "Operações", 4),
     tag(2, "Inteligência", 2),
@@ -55,13 +60,69 @@ if (import.meta.env.DEV && isBrowser()) {
   ];
 
   const MEMBERS = [
-    { Passport: 1001, Name: "Felipe Medeiros", Hierarchy: 1, Tags: [TAGS[0]], Status: "Online agora", Service: true, Hours: 184320 },
-    { Passport: 1042, Name: "Ana Souza", Hierarchy: 2, Tags: [TAGS[1]], Status: "Há 5 minutos", Service: true, Hours: 142200 },
-    { Passport: 1077, Name: "Carlos Lima", Hierarchy: 3, Tags: [], Status: "Há 1 hora", Service: false, Hours: 98760 },
-    { Passport: 1103, Name: "Bruna Castro", Hierarchy: 4, Tags: [TAGS[2]], Status: "Online agora", Service: true, Hours: 75600 },
-    { Passport: 1158, Name: "Diego Alves", Hierarchy: 5, Tags: [TAGS[2]], Status: "Há 2 dias", Service: false, Hours: 43200 },
-    { Passport: 1190, Name: "Marina Rocha", Hierarchy: 6, Tags: [], Status: "Há 3 horas", Service: false, Hours: 21600 },
-    { Passport: 1222, Name: "João Pereira", Hierarchy: 7, Tags: [], Status: "Há 10 minutos", Service: true, Hours: 7200 },
+    {
+      Passport: 1001,
+      Name: "Felipe Medeiros",
+      Hierarchy: 1,
+      Tags: [TAGS[0]],
+      Status: "Online agora",
+      Service: true,
+      Hours: 184320,
+    },
+    {
+      Passport: 1042,
+      Name: "Ana Souza",
+      Hierarchy: 2,
+      Tags: [TAGS[1]],
+      Status: "Há 5 minutos",
+      Service: true,
+      Hours: 142200,
+    },
+    {
+      Passport: 1077,
+      Name: "Carlos Lima",
+      Hierarchy: 3,
+      Tags: [],
+      Status: "Há 1 hora",
+      Service: false,
+      Hours: 98760,
+    },
+    {
+      Passport: 1103,
+      Name: "Bruna Castro",
+      Hierarchy: 4,
+      Tags: [TAGS[2]],
+      Status: "Online agora",
+      Service: true,
+      Hours: 75600,
+    },
+    {
+      Passport: 1158,
+      Name: "Diego Alves",
+      Hierarchy: 5,
+      Tags: [TAGS[2]],
+      Status: "Há 2 dias",
+      Service: false,
+      Hours: 43200,
+    },
+    {
+      Passport: 1190,
+      Name: "Marina Rocha",
+      Hierarchy: 6,
+      Tags: [],
+      Status: "Há 3 horas",
+      Service: false,
+      Hours: 21600,
+    },
+    {
+      Passport: 1222,
+      Name: "João Pereira",
+      Hierarchy: 7,
+      Tags: [],
+      Status: "Há 10 minutos",
+      Service: true,
+      Hours: 7200,
+    },
   ];
 
   const fullPermissions = {
@@ -128,11 +189,37 @@ if (import.meta.env.DEV && isBrowser()) {
     Bank: () => ({
       Balance: 1875400,
       Historical: [
-        { Type: "Deposit", Player: { Passport: 1042, Name: "Ana Souza" }, Value: 50000, Date: now() - 3600 },
-        { Type: "Withdraw", Player: { Passport: 1077, Name: "Carlos Lima" }, Value: 12000, Date: now() - 7200 },
-        { Type: "Transfer", Player: { Passport: 1001, Name: "Felipe Medeiros" }, To: { Passport: 1103, Name: "Bruna Castro" }, Value: 8000, Date: now() - 86400 },
-        { Type: "Goals", Player: { Passport: 1190, Name: "Marina Rocha" }, Value: 3500, Date: now() - 172800 },
-        { Type: "Perks", Player: { Passport: 1222, Name: "João Pereira" }, Value: 2000, Date: now() - 259200 },
+        {
+          Type: "Deposit",
+          Player: { Passport: 1042, Name: "Ana Souza" },
+          Value: 50000,
+          Date: now() - 3600,
+        },
+        {
+          Type: "Withdraw",
+          Player: { Passport: 1077, Name: "Carlos Lima" },
+          Value: 12000,
+          Date: now() - 7200,
+        },
+        {
+          Type: "Transfer",
+          Player: { Passport: 1001, Name: "Felipe Medeiros" },
+          To: { Passport: 1103, Name: "Bruna Castro" },
+          Value: 8000,
+          Date: now() - 86400,
+        },
+        {
+          Type: "Goals",
+          Player: { Passport: 1190, Name: "Marina Rocha" },
+          Value: 3500,
+          Date: now() - 172800,
+        },
+        {
+          Type: "Perks",
+          Player: { Passport: 1222, Name: "João Pereira" },
+          Value: 2000,
+          Date: now() - 259200,
+        },
       ],
     }),
     DepositBank: (b) => (console.log("[mock] DepositBank", b), true),
@@ -140,7 +227,10 @@ if (import.meta.env.DEV && isBrowser()) {
     TransferBank: (b) => {
       console.log("[mock] TransferBank", b);
       const target = MEMBERS.find((m) => m.Passport == b?.Passport);
-      return { Passport: b?.Passport ?? 0, Name: target?.Name ?? "Desconhecido" };
+      return {
+        Passport: b?.Passport ?? 0,
+        Name: target?.Name ?? "Desconhecido",
+      };
     },
 
     // ---- Metas ----
@@ -153,7 +243,11 @@ if (import.meta.env.DEV && isBrowser()) {
       },
       All: MEMBERS.map((m, i) => ({
         Player: { Name: m.Name, Passport: m.Passport },
-        Items: { water: 50 - i * 5, coffee: 30 - i * 3, bandage: Math.max(0, 20 - i * 4) },
+        Items: {
+          water: 50 - i * 5,
+          coffee: 30 - i * 3,
+          bandage: Math.max(0, 20 - i * 4),
+        },
         Week: [true, i % 2 === 0, true, false, i < 4, false, false],
       })),
     }),
@@ -162,12 +256,30 @@ if (import.meta.env.DEV && isBrowser()) {
 
     // ---- Avisos ----
     Announcements: () => [
-      { Id: 1, Title: "Reunião geral", Description: "<p>Reunião obrigatória neste domingo às 20h.</p>", Date: now() - 3600 },
-      { Id: 2, Title: "Novo regulamento", Description: "<p>Leiam o novo regulamento interno no canal oficial.</p>", Date: now() - 172800, Updated: now() - 86400 },
+      {
+        Id: 1,
+        Title: "Reunião geral",
+        Description: "<p>Reunião obrigatória neste domingo às 20h.</p>",
+        Date: now() - 3600,
+      },
+      {
+        Id: 2,
+        Title: "Novo regulamento",
+        Description:
+          "<p>Leiam o novo regulamento interno no canal oficial.</p>",
+        Date: now() - 172800,
+        Updated: now() - 86400,
+      },
     ],
-    CreateAnnouncement: (b) => (console.log("[mock] CreateAnnouncement", b), ++announcementId),
-    UpdateAnnouncement: (b) => (console.log("[mock] UpdateAnnouncement", b), true),
-    DestroyAnnouncement: (b) => (console.log("[mock] DestroyAnnouncement", b), true),
+    CreateAnnouncement: (b) => (
+      console.log("[mock] CreateAnnouncement", b), ++announcementId
+    ),
+    UpdateAnnouncement: (b) => (
+      console.log("[mock] UpdateAnnouncement", b), true
+    ),
+    DestroyAnnouncement: (b) => (
+      console.log("[mock] DestroyAnnouncement", b), true
+    ),
 
     // ---- Tags ----
     CreateTag: (b) => (console.log("[mock] CreateTag", b), ++tagId),
@@ -190,8 +302,24 @@ if (import.meta.env.DEV && isBrowser()) {
         vest: { item: 8, texture: 0 },
       },
       List: [
-        { Id: 1, Name: "Patrulha Padrão", Data: { tshirt: { item: 12, texture: 0 }, pants: { item: 24, texture: 1 }, shoes: { item: 10, texture: 0 } } },
-        { Id: 2, Name: "Operações Táticas", Data: { torso: { item: 34, texture: 2 }, vest: { item: 8, texture: 0 }, pants: { item: 24, texture: 3 } } },
+        {
+          Id: 1,
+          Name: "Patrulha Padrão",
+          Data: {
+            tshirt: { item: 12, texture: 0 },
+            pants: { item: 24, texture: 1 },
+            shoes: { item: 10, texture: 0 },
+          },
+        },
+        {
+          Id: 2,
+          Name: "Operações Táticas",
+          Data: {
+            torso: { item: 34, texture: 2 },
+            vest: { item: 8, texture: 0 },
+            pants: { item: 24, texture: 3 },
+          },
+        },
       ],
     }),
     CreatePreset: (b) => (console.log("[mock] CreatePreset", b), ++presetId),
@@ -212,9 +340,30 @@ if (import.meta.env.DEV && isBrowser()) {
         { Id: 2, Label: "Baú de Armas", Value: "" },
       ],
       Logs: [
-        { Id: 1, Type: "Store", Player: { Passport: 1042, Name: "Ana Souza" }, Amount: 10, Item: "Bandagem", Date: now() - 1800 },
-        { Id: 2, Type: "Take", Player: { Passport: 1077, Name: "Carlos Lima" }, Amount: 3, Item: "Rádio", Date: now() - 5400 },
-        { Id: 3, Type: "Store", Player: { Passport: 1103, Name: "Bruna Castro" }, Amount: 25, Item: "Água", Date: now() - 9000 },
+        {
+          Id: 1,
+          Type: "Store",
+          Player: { Passport: 1042, Name: "Ana Souza" },
+          Amount: 10,
+          Item: "Bandagem",
+          Date: now() - 1800,
+        },
+        {
+          Id: 2,
+          Type: "Take",
+          Player: { Passport: 1077, Name: "Carlos Lima" },
+          Amount: 3,
+          Item: "Rádio",
+          Date: now() - 5400,
+        },
+        {
+          Id: 3,
+          Type: "Store",
+          Player: { Passport: 1103, Name: "Bruna Castro" },
+          Amount: 25,
+          Item: "Água",
+          Date: now() - 9000,
+        },
       ],
     }),
     LoadWebhooks: (b) => (console.log("[mock] LoadWebhooks", b), []),
@@ -225,9 +374,27 @@ if (import.meta.env.DEV && isBrowser()) {
       Xp: 4200,
       Levels: [0, 1000, 2500, 5000, 10000],
       List: [
-        { Title: "Desconto na loja", Description: "<p>10% de desconto em compras da org.</p>", Image: FAVICON_URL, Price: 5000, Active: false },
-        { Title: "Garagem extra", Description: "<p>+2 vagas na garagem da organização.</p>", Image: FAVICON_URL, Price: 12000, Active: true },
-        { Title: "Rádio prioritário", Description: "<p>Canal de rádio exclusivo.</p>", Image: FAVICON_URL, Price: 8000, Active: false },
+        {
+          Title: "Desconto na loja",
+          Description: "<p>10% de desconto em compras da org.</p>",
+          Image: FAVICON_URL,
+          Price: 5000,
+          Active: false,
+        },
+        {
+          Title: "Garagem extra",
+          Description: "<p>+2 vagas na garagem da organização.</p>",
+          Image: FAVICON_URL,
+          Price: 12000,
+          Active: true,
+        },
+        {
+          Title: "Rádio prioritário",
+          Description: "<p>Canal de rádio exclusivo.</p>",
+          Image: FAVICON_URL,
+          Price: 8000,
+          Active: false,
+        },
       ],
     }),
     PerksBuy: (b) => (console.log("[mock] PerksBuy", b), true),
@@ -241,8 +408,10 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
-    const match = /^https?:\/\/(?:painel|vrp|mugshot|nui-fallback)\/(.+)$/.exec(url);
+    const url = typeof input === "string" ? input : (input?.url ?? "");
+    const match = /^https?:\/\/(?:painel|vrp|mugshot|nui-fallback)\/(.+)$/.exec(
+      url,
+    );
     if (!match) return realFetch(input, init);
 
     const method = match[1];
@@ -285,7 +454,8 @@ if (import.meta.env.DEV && isBrowser()) {
   // ---------------------------------------------------------------------------
   // 4) Helpers de console (window.nui) + seed inicial.
   // ---------------------------------------------------------------------------
-  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
 
   window.nui = {
     send,

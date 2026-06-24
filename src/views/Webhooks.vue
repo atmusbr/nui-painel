@@ -25,7 +25,9 @@ const settings = useSettingsStore();
 const loading = ref(true);
 const chests = ref([]);
 const logs = ref([]);
-const sortedLogs = computed(() => [...logs.value].sort((a, b) => b.Date - a.Date));
+const sortedLogs = computed(() =>
+  [...logs.value].sort((a, b) => b.Date - a.Date),
+);
 const loadingMore = ref(false);
 const hasMore = ref(true);
 const selectChestsRef = ref(null);
@@ -59,7 +61,11 @@ const toggleEdit = (show) => {
 
 const saveWebhooks = () => {
   if (chests.value.length === 0)
-    return notify({ type: "vermelho", title: "Erro", text: "Nenhum baú configurado." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Nenhum baú configurado.",
+    });
   if (editLoading.value) return;
   editLoading.value = true;
   fetchNui("UpdateWebhooks", {
@@ -80,19 +86,20 @@ const load = async (reset = false) => {
       : (logs.value.length > 0 &&
           [...logs.value].sort((e, t) => e.Date - t.Date)[0]?.Date) ||
         undefined;
-    await fetchNui("LoadWebhooks", { Before: before, Chest: selectedChest.value }).then(
-      (result) => {
-        if (result && result.length > 0) {
-          if (reset) logs.value = result;
-          else {
-            const seen = new Set(logs.value.map((e) => e.Id));
-            const fresh = result.filter((t) => !seen.has(t.Id));
-            logs.value = [...logs.value, ...fresh];
-          }
-          hasMore.value = true;
-        } else hasMore.value = false;
-      },
-    );
+    await fetchNui("LoadWebhooks", {
+      Before: before,
+      Chest: selectedChest.value,
+    }).then((result) => {
+      if (result && result.length > 0) {
+        if (reset) logs.value = result;
+        else {
+          const seen = new Set(logs.value.map((e) => e.Id));
+          const fresh = result.filter((t) => !seen.has(t.Id));
+          logs.value = [...logs.value, ...fresh];
+        }
+        hasMore.value = true;
+      } else hasMore.value = false;
+    });
   } catch (e) {
     hasMore.value = false;
   } finally {
@@ -103,13 +110,18 @@ const load = async (reset = false) => {
 
 const onScroll = (e) => {
   const { scrollTop, scrollHeight, clientHeight } = e.target;
-  if (scrollTop + clientHeight >= scrollHeight - 100 && hasMore.value && !loadingMore.value)
+  if (
+    scrollTop + clientHeight >= scrollHeight - 100 &&
+    hasMore.value &&
+    !loadingMore.value
+  )
     load();
 };
 
 onMounted(async () => {
   loading.value = true;
-  if (!settings.permissions.Webhooks.View) return router.push({ name: "Members" });
+  if (!settings.permissions.Webhooks.View)
+    return router.push({ name: "Members" });
   try {
     const result = await fetchNui("Webhooks");
     if (!result) return;
@@ -135,8 +147,14 @@ onMounted(async () => {
           <template v-if="chests.length > 1">
             <p class="text-white/50">Filtrar baú:</p>
             <div class="relative">
-              <div v-if="showSelect" class="absolute top-0 left-0 size-full"></div>
-              <Container class="cursor-pointer py-1 px-2.5" @click="showSelect = true">
+              <div
+                v-if="showSelect"
+                class="absolute top-0 left-0 size-full"
+              ></div>
+              <Container
+                class="cursor-pointer py-1 px-2.5"
+                @click="showSelect = true"
+              >
                 {{ selectedLabel }}
               </Container>
               <Transition name="fade-down">
@@ -205,7 +223,11 @@ onMounted(async () => {
         <NoSignal class="w-10 h-10" />
         <p>Não há nenhum registro.</p>
       </div>
-      <div v-else class="flex-1 space-y-2 overflow-y-auto scrollbar-hide" @scroll="onScroll">
+      <div
+        v-else
+        class="flex-1 space-y-2 overflow-y-auto scrollbar-hide"
+        @scroll="onScroll"
+      >
         <div
           v-for="(log, index) in sortedLogs"
           class="flex items-center justify-between gap-2 border-b border-b-white/15 border-dashed pb-2 last:pb-0 last:border-b-0"
@@ -220,7 +242,10 @@ onMounted(async () => {
             >
               <component
                 :is="'Store' === log.Type ? ArrowRight : ArrowLeft"
-                :class="['w-5 h-5', 'Store' === log.Type ? 'text-green-500' : 'text-red-500']"
+                :class="[
+                  'w-5 h-5',
+                  'Store' === log.Type ? 'text-green-500' : 'text-red-500',
+                ]"
               />
             </div>
             <p class="text-white/80 text-sm">
@@ -258,7 +283,9 @@ onMounted(async () => {
       @confirm="saveWebhooks"
       :loading="editLoading"
     >
-      <div class="space-y-3 max-h-[35rem] overflow-hidden overflow-y-auto scrollbar-hide">
+      <div
+        class="space-y-3 max-h-[35rem] overflow-hidden overflow-y-auto scrollbar-hide"
+      >
         <Input
           v-for="(chest, index) in chests"
           :label="chest.Label"

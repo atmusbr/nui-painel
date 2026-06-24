@@ -71,22 +71,42 @@ const setSelected = (value) => {
   else selected.value = props.multiple ? [] : null;
 };
 
-watch(() => props.modelValue, (value) => { if (value !== undefined) setSelected(value); }, { immediate: true });
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== undefined) setSelected(value);
+  },
+  { immediate: true },
+);
 
-watch(() => props.options, (value) => {
-  items.value = [...value];
-  if (props.multiple && Array.isArray(selected.value))
-    selected.value = selected.value.filter((s) => value.some((o) => o.Value === s.Value));
-  else if (!props.multiple && selected.value && !Array.isArray(selected.value)) {
-    if (!value.find((o) => o.Value === selected.value.Value) && value.length > 0)
-      selected.value = null;
-  }
-});
+watch(
+  () => props.options,
+  (value) => {
+    items.value = [...value];
+    if (props.multiple && Array.isArray(selected.value))
+      selected.value = selected.value.filter((s) =>
+        value.some((o) => o.Value === s.Value),
+      );
+    else if (
+      !props.multiple &&
+      selected.value &&
+      !Array.isArray(selected.value)
+    ) {
+      if (
+        !value.find((o) => o.Value === selected.value.Value) &&
+        value.length > 0
+      )
+        selected.value = null;
+    }
+  },
+);
 
 const isSelected = (option) =>
   props.multiple && Array.isArray(selected.value)
     ? selected.value.some((s) => s.Value === option.Value)
-    : selected.value && !Array.isArray(selected.value) && selected.value.Value === option.Value;
+    : selected.value &&
+      !Array.isArray(selected.value) &&
+      selected.value.Value === option.Value;
 
 const filtered = computed(() =>
   items.value.filter((i) => i.Label.toLowerCase().includes(query.value)),
@@ -125,7 +145,8 @@ const updatePosition = () => {
 
 const toggle = async (e) => {
   if (props.disabled) return;
-  if (e.target instanceof HTMLElement && e.target.closest("#remove-item")) return;
+  if (e.target instanceof HTMLElement && e.target.closest("#remove-item"))
+    return;
   e.preventDefault();
   e.stopPropagation();
   isOpen.value = !isOpen.value;
@@ -243,7 +264,10 @@ const removeItem = (index, e) => {
   }
   if (!props.disabled && props.multiple && Array.isArray(selected.value)) {
     selected.value.splice(index, 1);
-    emit("update:modelValue", selected.value.map((s) => s.Value));
+    emit(
+      "update:modelValue",
+      selected.value.map((s) => s.Value),
+    );
   }
 };
 
@@ -253,7 +277,10 @@ const selectOption = (option) => {
     const index = selected.value.findIndex((s) => s.Value === option.Value);
     if (index >= 0) selected.value.splice(index, 1);
     else selected.value.push(option);
-    emit("update:modelValue", selected.value.map((s) => s.Value));
+    emit(
+      "update:modelValue",
+      selected.value.map((s) => s.Value),
+    );
   } else {
     selected.value = option;
     isOpen.value = false;
@@ -274,9 +301,10 @@ const selectOption = (option) => {
       ]"
       @click="toggle"
     >
-      <label class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none">{{
-        label
-      }}</label>
+      <label
+        class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"
+        >{{ label }}</label
+      >
       <div v-if="multiple" class="flex items-center flex-wrap gap-1">
         <div
           v-if="Array.isArray(selected) && selected.length <= 0"
@@ -349,7 +377,9 @@ const selectOption = (option) => {
             <p>Buscando</p>
           </div>
           <div
-            v-else-if="query && (useAsyncItems() ? items : filtered).length <= 0"
+            v-else-if="
+              query && (useAsyncItems() ? items : filtered).length <= 0
+            "
             class="w-full h-24 flex items-center justify-center text-center text-white/50"
           >
             Nada encontrado

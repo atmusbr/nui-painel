@@ -40,7 +40,9 @@ const create = () => {
       description="Crie novas tags personalizadas com nome e imagem para organizar melhor os membros da equipe."
       back="Tags"
     />
-    <div class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide">
+    <div
+      class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide"
+    >
       <Input
         label="Nome"
         placeholder="Digite o nome da tag"

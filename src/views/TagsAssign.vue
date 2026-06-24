@@ -31,12 +31,14 @@ const selectedMemberData = computed(() =>
   members.value.find((m) => m.Passport == removeId.value),
 );
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const assign = () => {
   if (loading.value || assignLoading.value) return;
-  if (validateFields([{ label: "Membro", value: selectedMember.value }])) return;
+  if (validateFields([{ label: "Membro", value: selectedMember.value }]))
+    return;
   if (selectedMember.value) {
     assignLoading.value = true;
     fetchNui("AssignTag", { Id: id, Passport: selectedMember.value })
@@ -110,23 +112,32 @@ onMounted(() => {
         <Spinner v-if="assignLoading" class="w-4 h-4 min-w-4" />
       </Button>
     </div>
-    <div class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide">
+    <div
+      class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
+    >
       <h2 class="font-semibold text-xl">Membros com a tag</h2>
       <Loading v-if="loading" text="Carregando membros..." />
-      <Empty v-else-if="members.length <= 0" text="Nenhum membro possui essa tag." />
+      <Empty
+        v-else-if="members.length <= 0"
+        text="Nenhum membro possui essa tag."
+      />
       <template v-else>
         <div class="flex items-center w-full text-white/50 mt-4">
           <div class="p-3 text-center w-[12%] min-w-[12%]">Passaporte</div>
           <div class="p-3 text-center flex-1">Nome</div>
           <div class="p-3 text-center w-[15%] min-w-[15%]">Ações</div>
         </div>
-        <div class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="(member, index) in members"
             :key="index"
             class="flex items-center w-full odd:bg-white/5 odd:rounded"
           >
-            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{ member.Passport }}</div>
+            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{
+              member.Passport
+            }}</div>
             <div class="p-3 text-center flex-1 truncate">{{ member.Name }}</div>
             <div
               class="p-3 text-center w-[15%] min-w-[15%] truncate flex items-center justify-center gap-1.5"
@@ -151,12 +162,18 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="removeLoading"
     >
-      <div v-if="selectedMemberData" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selectedMemberData"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja remover a tag do membro
-          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{
-            selectedMemberData.Name
-          }}</strong
+          <strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >{{ selectedMemberData.Name }}</strong
           >?
         </p>
       </div>

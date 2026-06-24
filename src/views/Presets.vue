@@ -71,7 +71,8 @@ const create = () => {
   createLoading.value = true;
   fetchNui("CreatePreset", { Name: name.value })
     .then((result) => {
-      if (result) list.value.push({ Id: result, Name: name.value, Data: clothing.value });
+      if (result)
+        list.value.push({ Id: result, Name: name.value, Data: clothing.value });
     })
     .finally(() => toggleCreate(false));
 };
@@ -99,7 +100,8 @@ const use = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Presets.View) return router.push({ name: "Announcements" });
+  if (!settings.permissions.Presets.View)
+    return router.push({ name: "Announcements" });
   fetchNui("Presets")
     .then((result) => {
       if (!result) return;
@@ -133,7 +135,9 @@ onMounted(() => {
     <Loading v-if="loading" text="Buscando uniformes no sistema..." />
     <Empty v-else-if="list.length <= 0" text="Nenhum uniforme cadastrado." />
     <div v-else class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
-      <div class="h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-4">
+      <div
+        class="h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-4"
+      >
         <Container
           v-for="preset in list"
           :class="[
@@ -168,7 +172,9 @@ onMounted(() => {
         v-if="selectedPreset"
         class="space-y-4 flex flex-col p-4 overflow-hidden"
       >
-        <label class="text-white/50 text-xs pointer-events-none">Dados do uniforme</label>
+        <label class="text-white/50 text-xs pointer-events-none"
+          >Dados do uniforme</label
+        >
         <div
           class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide divide-y divide-dashed divide-white/10"
         >
@@ -181,7 +187,8 @@ onMounted(() => {
             <div
               class="bg-from ring-1 ring-white/10 rounded-md py-1 w-40 text-center font-semibold text-white"
             >
-              {{ value.item }} <span class="text-white/30">:</span> {{ value.texture }}
+              {{ value.item }} <span class="text-white/30">:</span>
+              {{ value.texture }}
             </div>
           </div>
         </div>
@@ -236,8 +243,12 @@ onMounted(() => {
           type="text"
           placeholder="Digite o nome do uniforme"
         />
-        <Container class="flex flex-col gap-2 py-3 px-5 max-h-72 overflow-hidden">
-          <label class="text-white/50 text-xs pointer-events-none">Dados do uniforme</label>
+        <Container
+          class="flex flex-col gap-2 py-3 px-5 max-h-72 overflow-hidden"
+        >
+          <label class="text-white/50 text-xs pointer-events-none"
+            >Dados do uniforme</label
+          >
           <div
             class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide divide-y divide-dashed divide-white/10"
           >
@@ -250,7 +261,8 @@ onMounted(() => {
               <div
                 class="bg-from ring-1 ring-white/10 rounded-md py-1 w-40 text-center font-semibold text-white"
               >
-                {{ value.item }} <span class="text-white/30">:</span> {{ value.texture }}
+                {{ value.item }} <span class="text-white/30">:</span>
+                {{ value.texture }}
               </div>
             </div>
           </div>
@@ -258,7 +270,9 @@ onMounted(() => {
       </div>
     </Dialog>
     <Dialog
-      :show="!!(showDestroy && selectedPreset && settings.permissions.Presets.Delete)"
+      :show="
+        !!(showDestroy && selectedPreset && settings.permissions.Presets.Delete)
+      "
       @close="toggleDestroy(false)"
       @confirm="destroy"
       title="Excluir uniforme"
@@ -266,11 +280,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="destroyLoading"
     >
-      <div v-if="selectedPreset" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selectedPreset"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir o uniforme
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selectedPreset.Name }}</strong
           >?
         </p>

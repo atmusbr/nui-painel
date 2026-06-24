@@ -80,7 +80,11 @@ const toggleDeposit = (show) => {
   showDeposit.value = show;
 };
 const deposit = () => {
-  if (!depositValue.value || parseInt(depositValue.value) <= 0 || isNaN(parseInt(depositValue.value)))
+  if (
+    !depositValue.value ||
+    parseInt(depositValue.value) <= 0 ||
+    isNaN(parseInt(depositValue.value))
+  )
     return;
   depositLoading.value = true;
   fetchNui("DepositBank", { Value: parseInt(depositValue.value) })
@@ -88,7 +92,10 @@ const deposit = () => {
       if (result) {
         historical.value.push({
           Type: "Deposit",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(depositValue.value),
           Date: Math.floor(Date.now() / 1000),
         });
@@ -113,17 +120,28 @@ const toggleWithdraw = (show) => {
   showWithdraw.value = show;
 };
 const withdraw = () => {
-  if (!withdrawValue.value || parseInt(withdrawValue.value) <= 0 || isNaN(parseInt(withdrawValue.value)))
+  if (
+    !withdrawValue.value ||
+    parseInt(withdrawValue.value) <= 0 ||
+    isNaN(parseInt(withdrawValue.value))
+  )
     return;
   if (parseInt(withdrawValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   withdrawLoading.value = true;
   fetchNui("WithdrawBank", { Value: parseInt(withdrawValue.value) })
     .then((result) => {
       if (result) {
         historical.value.push({
           Type: "Withdraw",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(withdrawValue.value),
           Date: Math.floor(Date.now() / 1000),
         });
@@ -160,7 +178,11 @@ const transfer = () => {
   )
     return;
   if (parseInt(transferValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   transferLoading.value = true;
   fetchNui("TransferBank", {
     Passport: parseInt(transferPassport.value),
@@ -170,7 +192,10 @@ const transfer = () => {
       if (result) {
         historical.value.push({
           Type: "Transfer",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           To: result,
           Value: parseInt(transferValue.value),
           Date: Math.floor(Date.now() / 1000),
@@ -183,7 +208,10 @@ const transfer = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Bank.View || settings.disabledPanels.includes("Bank"))
+  if (
+    !settings.permissions.Bank.View ||
+    settings.disabledPanels.includes("Bank")
+  )
     return router.push({ name: "Announcements" });
   fetchNui("Bank")
     .then((result) => {
@@ -212,9 +240,21 @@ onMounted(() => {
           </h2>
         </div>
         <div class="flex items-center gap-2">
-          <ButtonNew text="Depósito" :icon="Deposit" @click="toggleDeposit(true)" />
-          <ButtonNew text="Saque" :icon="Withdraw" @click="toggleWithdraw(true)" />
-          <ButtonNew text="Transferência" :icon="Transfer" @click="toggleTransfer(true)" />
+          <ButtonNew
+            text="Depósito"
+            :icon="Deposit"
+            @click="toggleDeposit(true)"
+          />
+          <ButtonNew
+            text="Saque"
+            :icon="Withdraw"
+            @click="toggleWithdraw(true)"
+          />
+          <ButtonNew
+            text="Transferência"
+            :icon="Transfer"
+            @click="toggleTransfer(true)"
+          />
         </div>
       </Container>
       <Container class="flex-1 py-4 px-6 flex flex-col gap-2 overflow-hidden">
@@ -249,7 +289,9 @@ onMounted(() => {
                     >#{{ tx.Player.Passport }}</span
                   >
                   {{ tx.Player.Name }}
-                  <span class="text-white/50">{{ txInfo(tx.Type, "text") }}</span>
+                  <span class="text-white/50">{{
+                    txInfo(tx.Type, "text")
+                  }}</span>
                   <span v-if="'Transfer' == tx.Type">
                     <span
                       class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mx-1"

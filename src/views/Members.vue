@@ -39,7 +39,9 @@ const tags = ref([]);
 const tagFilter = ref(null);
 const roleFilter = ref(null);
 
-const selectedTagFilter = computed(() => tags.value.find((t) => t.Id == tagFilter.value));
+const selectedTagFilter = computed(() =>
+  tags.value.find((t) => t.Id == tagFilter.value),
+);
 const dismissMember = computed(() =>
   members.value.find((m) => m.Passport == dismissPassport.value),
 );
@@ -52,7 +54,8 @@ const filtered = computed(() =>
       member.Name.toLowerCase().includes(query) ||
       member.Passport.toString().includes(search.value);
     const matchesTag =
-      !tagFilter.value || member.Tags.some((t) => t.Name === selectedTagFilter.value?.Name);
+      !tagFilter.value ||
+      member.Tags.some((t) => t.Name === selectedTagFilter.value?.Name);
     const matchesRole =
       !roleFilter.value ||
       settings.groupData.Hierarchy[member.Hierarchy - 1] === roleFilter.value;
@@ -82,8 +85,8 @@ const toggleInvite = (show) => {
 const invite = () => {
   if (invitePassport.value) {
     inviteLoading.value = true;
-    fetchNui("Invite", { Passport: parseInt(invitePassport.value) }).finally(() =>
-      toggleInvite(false),
+    fetchNui("Invite", { Passport: parseInt(invitePassport.value) }).finally(
+      () => toggleInvite(false),
     );
   }
 };
@@ -101,7 +104,9 @@ const dismiss = () => {
   fetchNui("Dismiss", { Passport: dismissPassport.value })
     .then((result) => {
       if (!result) return;
-      const i = members.value.findIndex((m) => m.Passport == dismissPassport.value);
+      const i = members.value.findIndex(
+        (m) => m.Passport == dismissPassport.value,
+      );
       if (i > -1) members.value.splice(i, 1);
     })
     .finally(() => toggleDismiss(false));
@@ -159,7 +164,8 @@ onMounted(() => {
             {{ online }}
           </Container>
           <Container class="py-1.5 px-3 text-sm whitespace-nowrap">
-            {{ members.length }}<span class="text-white/50"> / {{ settings.group.Max }}</span>
+            {{ members.length
+            }}<span class="text-white/50"> / {{ settings.group.Max }}</span>
           </Container>
           <ButtonNew
             v-if="settings.permissions.Management.Create"
@@ -188,17 +194,26 @@ onMounted(() => {
               v-model="search"
             />
           </div>
-          <div v-if="!settings.disabledPanels.includes('Tags')" class="flex items-center gap-2">
+          <div
+            v-if="!settings.disabledPanels.includes('Tags')"
+            class="flex items-center gap-2"
+          >
             <p class="text-white/50 text-sm whitespace-nowrap">Filtrar tags:</p>
             <Dropdown>
               <template #trigger="{ isOpen }">
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
-                  <p class="flex-1 truncate">{{ selectedTagFilter?.Name || "Todas" }}</p>
+                  <p class="flex-1 truncate">{{
+                    selectedTagFilter?.Name || "Todas"
+                  }}</p>
                   <ChevronDown class="text-white/50 size-4 min-w-4" />
                 </Container>
               </template>
@@ -249,13 +264,19 @@ onMounted(() => {
             </Dropdown>
           </div>
           <div class="flex items-center gap-2">
-            <p class="text-white/50 text-sm whitespace-nowrap">Filtrar cargos:</p>
+            <p class="text-white/50 text-sm whitespace-nowrap"
+              >Filtrar cargos:</p
+            >
             <Dropdown>
               <template #trigger="{ isOpen }">
                 <Container
                   :class="[
                     'w-52 flex items-center transition py-2 px-4',
-                    isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
                   ]"
                 >
                   <p class="flex-1 truncate">{{ roleFilter || "Todos" }}</p>
@@ -334,7 +355,9 @@ onMounted(() => {
             :key="index"
             class="flex items-center w-full odd:bg-white/5 odd:rounded"
           >
-            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{ member.Passport }}</div>
+            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{
+              member.Passport
+            }}</div>
             <div class="p-3 text-left flex-1 truncate">{{ member.Name }}</div>
             <div
               v-if="!settings.disabledPanels.includes('Tags')"
@@ -342,7 +365,11 @@ onMounted(() => {
             >
               <template v-if="member.Tags.length <= 0">-</template>
               <template v-else>
-                <div v-for="(tag, i) in member.Tags" :key="`tag-${i}`" v-tooltip="tag.Name">
+                <div
+                  v-for="(tag, i) in member.Tags"
+                  :key="`tag-${i}`"
+                  v-tooltip="tag.Name"
+                >
                   <img
                     :src="tag.Image"
                     loading="lazy"
@@ -355,7 +382,9 @@ onMounted(() => {
             <div class="p-3 text-center w-[20%] min-w-[20%] truncate">
               {{ settings.groupData.Hierarchy[member.Hierarchy - 1] }}
             </div>
-            <div class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75">
+            <div
+              class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75"
+            >
               {{ member.Status }}
             </div>
             <div
@@ -428,9 +457,12 @@ onMounted(() => {
       <div class="w-full flex flex-col items-center text-center">
         <p class="text-white/50">
           Você tem certeza que deseja demitir
-          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{
-            dismissMember.Name
-          }}</strong
+          <strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >{{ dismissMember.Name }}</strong
           >?
         </p>
       </div>

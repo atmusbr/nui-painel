@@ -17,7 +17,8 @@ const loading = ref(false);
 const name = ref("");
 const image = ref("");
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const update = () => {
@@ -58,7 +59,9 @@ onMounted(() => {
       description="Altere nome, imagem ou outras informações de uma tag já existente para manter tudo atualizado."
       back="Tags"
     />
-    <div class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide">
+    <div
+      class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide"
+    >
       <Input
         label="Nome"
         placeholder="Digite o nome da tag"

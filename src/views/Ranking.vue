@@ -15,7 +15,9 @@ const loading = ref(true);
 const members = ref([]);
 const sortedMembers = computed(() =>
   [...members.value].sort((a, b) =>
-    typeof a.Hours === "number" && typeof b.Hours === "number" ? b.Hours - a.Hours : 0,
+    typeof a.Hours === "number" && typeof b.Hours === "number"
+      ? b.Hours - a.Hours
+      : 0,
   ),
 );
 
@@ -65,7 +67,9 @@ onMounted(() => {
           <div class="p-3 text-center w-[20%] min-w-[20%]">Cargo</div>
           <div class="p-3 text-center w-[20%] min-w-[20%]">Tempo</div>
         </div>
-        <div class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="(member, index) in sortedMembers"
             :key="index"
@@ -99,7 +103,9 @@ onMounted(() => {
               <Trophy v-if="index < 3" class="size-6" />
               <p v-else>{{ index + 1 }}</p>
             </div>
-            <div class="p-3 text-center w-[12.5%] min-w-[12.5%] truncate">{{ member.Passport }}</div>
+            <div class="p-3 text-center w-[12.5%] min-w-[12.5%] truncate">{{
+              member.Passport
+            }}</div>
             <div class="p-3 text-left flex-1 truncate">{{ member.Name }}</div>
             <div
               v-if="!settings.disabledPanels.includes('Tags')"
@@ -107,7 +113,11 @@ onMounted(() => {
             >
               <template v-if="member.Tags.length <= 0">-</template>
               <template v-else>
-                <div v-for="(tag, i) in member.Tags" :key="`tag-${i}`" v-tooltip="tag.Name">
+                <div
+                  v-for="(tag, i) in member.Tags"
+                  :key="`tag-${i}`"
+                  v-tooltip="tag.Name"
+                >
                   <img
                     :src="tag.Image"
                     loading="lazy"

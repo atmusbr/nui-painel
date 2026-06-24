@@ -26,7 +26,9 @@ const saveLoading = ref(false);
 const mode = ref("Create");
 const selectedId = ref(0);
 const announcements = ref([]);
-const selected = computed(() => announcements.value.find((a) => a.Id == selectedId.value));
+const selected = computed(() =>
+  announcements.value.find((a) => a.Id == selectedId.value),
+);
 const sortedAnnouncements = computed(() =>
   [...announcements.value].sort((a, b) => b.Date - a.Date),
 );
@@ -55,7 +57,8 @@ const save = () => {
     if (((saveLoading.value = true), "Edit" == mode.value)) {
       if (
         !selected.value ||
-        (title.value == selected.value.Title && description.value == selected.value.Description)
+        (title.value == selected.value.Title &&
+          description.value == selected.value.Description)
       )
         return toggleDialog(false);
       fetchNui("UpdateAnnouncement", {
@@ -72,7 +75,10 @@ const save = () => {
         })
         .finally(() => toggleDialog(false));
     } else
-      fetchNui("CreateAnnouncement", { Title: title.value, Description: description.value })
+      fetchNui("CreateAnnouncement", {
+        Title: title.value,
+        Description: description.value,
+      })
         .then((result) => {
           if (result)
             announcements.value.push({
@@ -139,7 +145,10 @@ onMounted(() => {
     </PageTitle>
     <div class="flex-1 flex flex-col overflow-hidden">
       <Loading v-if="loading" text="Buscando avisos no sistema..." />
-      <Empty v-else-if="announcements.length <= 0" text="Nenhum aviso cadastrado." />
+      <Empty
+        v-else-if="announcements.length <= 0"
+        text="Nenhum aviso cadastrado."
+      />
       <div
         v-else
         class="flex-1 flex flex-col gap-4 overflow-hidden overflow-y-auto scrollbar-hide"
@@ -219,7 +228,9 @@ onMounted(() => {
       </div>
     </Dialog>
     <Dialog
-      :show="!(!showDelete || !selected) && settings.permissions.Announcements.Delete"
+      :show="
+        !(!showDelete || !selected) && settings.permissions.Announcements.Delete
+      "
       @close="toggleDelete(false)"
       @confirm="destroy"
       title="Excluir aviso"
@@ -230,9 +241,12 @@ onMounted(() => {
       <div class="w-full flex flex-col items-center text-center">
         <p class="text-white/50">
           Você tem certeza que deseja excluir o aviso
-          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{
-            selected.Title
-          }}</strong
+          <strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >{{ selected.Title }}</strong
           >?
         </p>
       </div>

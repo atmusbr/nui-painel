@@ -66,7 +66,9 @@ const buy = () => {
 const currentLevel = computed(() => {
   const index = data.value.Levels.findIndex((level, i) => {
     const next = data.value.Levels[i + 1];
-    return data.value.Xp >= level && (next === undefined || data.value.Xp < next);
+    return (
+      data.value.Xp >= level && (next === undefined || data.value.Xp < next)
+    );
   });
   return Math.max(0, index === -1 ? data.value.Levels.length - 1 : index);
 });
@@ -134,7 +136,10 @@ onMounted(() => {
                 :stroke-width="3"
                 :stroke-dasharray="circumference"
                 :stroke-dashoffset="circumference * ((100 - progressPct) / 100)"
-                :class="['transition-all', theme.grayscale ? 'stroke-white' : 'stroke-main']"
+                :class="[
+                  'transition-all',
+                  theme.grayscale ? 'stroke-white' : 'stroke-main',
+                ]"
               />
             </svg>
             <p
@@ -152,7 +157,10 @@ onMounted(() => {
             </div>
             <div class="rounded h-1.5 w-full bg-white/5 overflow-hidden">
               <div
-                :class="['h-full rounded', theme.grayscale ? 'bg-white' : 'bg-main']"
+                :class="[
+                  'h-full rounded',
+                  theme.grayscale ? 'bg-white' : 'bg-main',
+                ]"
                 :style="{ width: progressPct + '%' }"
               ></div>
             </div>
@@ -161,7 +169,10 @@ onMounted(() => {
       </template>
     </PageTitle>
     <Loading v-if="loading" text="Buscando vantagens no sistema..." />
-    <Empty v-else-if="sortedList.length <= 0" text="Nenhuma vantagem disponível." />
+    <Empty
+      v-else-if="sortedList.length <= 0"
+      text="Nenhuma vantagem disponível."
+    />
     <div
       v-else
       class="flex-1 flex flex-col gap-4 overflow-hidden overflow-y-auto scrollbar-hide"
@@ -202,7 +213,10 @@ onMounted(() => {
               ? "Adquirido"
               : `${theme.currency}${formatNumber(perk.Price)}`
           }}</span>
-          <component :is="perk.Active ? Check : ArrowUp" class="size-3.5 min-w-3.5" />
+          <component
+            :is="perk.Active ? Check : ArrowUp"
+            class="size-3.5 min-w-3.5"
+          />
         </button>
       </Container>
     </div>
@@ -228,9 +242,12 @@ onMounted(() => {
       >
         <p class="text-white/50">
           Você tem certeza que deseja adquirir a vantagem
-          <strong :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']">{{
-            data.List[selectedIndex]?.Title
-          }}</strong
+          <strong
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+            >{{ data.List[selectedIndex]?.Title }}</strong
           >?
         </p>
       </div>

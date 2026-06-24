@@ -21,14 +21,20 @@ function formatString(items, valueTemplate, labelTemplate, asArray = false) {
   if (asArray) {
     const list = [];
     for (const item of items)
-      list.push({ Value: apply(valueTemplate, item, true), Label: apply(labelTemplate, item) });
+      list.push({
+        Value: apply(valueTemplate, item, true),
+        Label: apply(labelTemplate, item),
+      });
     return list;
   }
 
   if (items.length === 0) return { Value: "", Label: "" };
   const first = items[0];
   return first
-    ? { Value: apply(valueTemplate, first, true), Label: apply(labelTemplate, first) }
+    ? {
+        Value: apply(valueTemplate, first, true),
+        Label: apply(labelTemplate, first),
+      }
     : { Value: "", Label: "" };
 }
 
@@ -42,7 +48,13 @@ export const useSettingsStore = defineStore("settings", () => {
     Management: { View: false, Create: false, Edit: false, Dismiss: false },
     Goals: { MyGoals: false, All: false, Edit: false },
     Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
-    Tags: { View: false, Create: false, Assign: false, Edit: false, Delete: false },
+    Tags: {
+      View: false,
+      Create: false,
+      Assign: false,
+      Edit: false,
+      Delete: false,
+    },
     Presets: { View: false, Create: false, Delete: false },
     Webhooks: { View: false, Edit: false },
     Perks: false,
@@ -85,7 +97,12 @@ export const useSettingsStore = defineStore("settings", () => {
       }
       return await fetchNui("SearchUser", { Search: value }).then((result) =>
         result
-          ? formatString(result, "{{Passport}}", "#{{Passport}} - {{Name}}", true)
+          ? formatString(
+              result,
+              "{{Passport}}",
+              "#{{Passport}} - {{Name}}",
+              true,
+            )
           : [],
       );
     },
