@@ -3,5 +3,5 @@
  * @param {Event} event
  */
 export default function imageError(event) {
-  event.target.src = "./images/unknown.png";
+  event.target.src = "./images/unknown.webp";
 }

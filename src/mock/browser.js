@@ -33,7 +33,7 @@ if (import.meta.env.DEV && isBrowser()) {
   ];
 
   // Itens do inventário usados pelas metas (key -> { Name, Index }). O Index é o
-  // id-string do item: itemImage() serve de https://atmusbr.github.io/inventory/<Index>.png.
+  // id-string do item: itemImage() serve de https://atmusbr.github.io/inventory/<Index>.webp.
   const ITEMS = {
     water: { Name: "Água", Index: "water" },
     coffee: { Name: "Café", Index: "coffee" },
