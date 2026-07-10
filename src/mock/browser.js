@@ -13,9 +13,9 @@ import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
   const RESOURCE = "painel";
-  const THEME_URL = "https://atmusbr.github.io/theme.json";
-  const BACKGROUND_URL = "https://atmusbr.github.io/background-blur.jpg";
-  const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+  const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-blur.jpg";
+  const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   const now = () => Math.floor(Date.now() / 1000);
 
@@ -33,7 +33,7 @@ if (import.meta.env.DEV && isBrowser()) {
   ];
 
   // Itens do inventário usados pelas metas (key -> { Name, Index }). O Index é o
-  // id-string do item: itemImage() serve de https://atmusbr.github.io/inventory/<Index>.webp.
+  // id-string do item: itemImage() serve de https://cdn.atmus.dev.br/inventory/<Index>.webp.
   const ITEMS = {
     water: { Name: "Água", Index: "water" },
     coffee: { Name: "Café", Index: "coffee" },
