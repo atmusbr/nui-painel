@@ -4,11 +4,11 @@
 
 :root {
   font-size: 1rem;
-  --main: 120 38 255;
+  --main: 88 101 242;
   --mainText: 255 255 255;
-  --mainHover: 96 30 204;
-  --from: 8 2 18;
-  --to: 14 3 31;
+  --mainHover: 70 80 193;
+  --from: 2 3 18;
+  --to: 3 5 31;
 }
 
 @media screen and (max-width: 800px), screen and (max-height: 600px) {
@@ -82,7 +82,8 @@ body,
 }
 
 body {
-  @apply font-light text-white;
+  font-weight: 300;
+  color: rgb(255 255 255);
 }
 
 .scrollbar-hide {
@@ -113,10 +114,7 @@ body {
 }
 .fade-down-enter-from,
 .fade-down-leave-to {
-  --tw-translate-y: 0.5rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: translateY(0.5rem);
   opacity: 0;
 }
 
@@ -130,11 +128,7 @@ body {
 }
 .zoom-enter-from,
 .zoom-leave-to {
-  --tw-scale-x: 0;
-  --tw-scale-y: 0;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: scale(0);
   opacity: 0;
 }
 
@@ -142,18 +136,13 @@ body {
 .top-center-move,
 .top-center-enter-active,
 .top-center-leave-active {
-  transition-property: color, background-color, border-color,
-    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
-    backdrop-filter;
+  transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 0.3s;
 }
 .top-center-enter-from,
 .top-center-leave-to {
-  --tw-translate-y: -100%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: translateY(-100%);
   opacity: 0;
 }
 .top-center-leave-active {
