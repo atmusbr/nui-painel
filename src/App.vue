@@ -21,6 +21,7 @@ import Star from "@icons/Star.vue";
 import Chest from "@icons/Chest.vue";
 import Permissions from "@icons/Permissions.vue";
 import Logout from "@icons/Logout.vue";
+import Grid from "@icons/Grid.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -34,6 +35,7 @@ useNuiEvent("Open", (data) => {
   if (
     Page &&
     [
+      "Home",
       "Announcements",
       "Members",
       "Goals",
@@ -47,7 +49,7 @@ useNuiEvent("Open", (data) => {
     ].includes(Page)
   )
     router.push({ name: Page });
-  else router.push({ name: "Announcements" });
+  else router.push({ name: "Home" });
   settings.group.Max = 0;
   settings.group.Name = Group;
   settings.player.Name = Player.Name;
@@ -143,6 +145,7 @@ onMounted(() => {
           </div>
           <nav class="flex-1 space-y-1.5 overflow-y-auto scrollbar-hide">
             <p class="px-3 pt-2 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Visão geral</p>
+            <MenuLink show-label :icon="Grid" title="Página Inicial" name="Home" />
             <MenuLink show-label :icon="Announcements" title="Avisos" name="Announcements" />
             <MenuLink v-if="settings.permissions.Management.View" show-label :icon="Users" title="Membros"
               name="Members" />
@@ -182,8 +185,8 @@ onMounted(() => {
             </Transition>
           </router-view>
         </main>
-        <Toasts />
       </div>
     </Transition>
+    <Toasts />
   </div>
 </template>

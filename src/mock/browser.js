@@ -173,10 +173,40 @@ if (import.meta.env.DEV && isBrowser()) {
     // Tema (registerTheme chama via "vrp").
     Theme: () => getTheme(),
 
+    Home: () => ({
+      Announcements: callbacks.Announcements(),
+      Members: callbacks.Members(),
+      Bank: { Balance: callbacks.Bank().Balance },
+      Goals: { Count: Object.keys(callbacks.Goals().Goals.Items).length },
+      Presets: { Count: callbacks.Presets().List.length },
+      Settings: {
+        Radio: "180",
+        Discord: "https://discord.gg/atmus",
+      },
+      Chat: [
+        {
+          Id: 1,
+          Passport: 1002,
+          Name: "Ana Souza",
+          Message: "Uniformes atualizados no painel.",
+          CreatedAt: now() - 900,
+        },
+        {
+          Id: 2,
+          Passport: 1001,
+          Name: "Felipe Medeiros",
+          Message: "Reunião geral hoje às 20h.",
+          CreatedAt: now() - 600,
+        },
+      ],
+    }),
+
     // Avatar (via "mugshot"): null => cai no ./images/user.svg.
     Avatar: () => null,
 
     Config: () => ({ GoalsItems: GOALS_ITEMS }),
+    SaveSettings: (body) => (console.log("[mock] SaveSettings", body), true),
+    ConnectRadio: (body) => (console.log("[mock] ConnectRadio", body), true),
 
     // ---- Membros / Ranking ----
     Members: () => ({ Members: MEMBERS, Max: 30, Online: 4 }),
@@ -251,6 +281,9 @@ if (import.meta.env.DEV && isBrowser()) {
         Week: [true, i % 2 === 0, true, false, i < 4, false, false],
       })),
     }),
+    SendOrganizationMessage: (b) => (
+      console.log("[mock] SendOrganizationMessage", b), true
+    ),
     UpdateGoals: (b) => (console.log("[mock] UpdateGoals", b), true),
     ClaimGoalsReward: () => (console.log("[mock] ClaimGoalsReward"), true),
 
@@ -465,7 +498,7 @@ if (import.meta.env.DEV && isBrowser()) {
         Disabled: [],
         Player: { Name: "Felipe Medeiros", Level: 1, Passport: 1001 },
         Permissions: JSON.parse(JSON.stringify(fullPermissions)),
-        Page: page ?? "Announcements",
+        Page: page ?? "Home",
       }),
     close: () => send("Close"),
     notify: (type, title, text) =>
@@ -477,7 +510,7 @@ if (import.meta.env.DEV && isBrowser()) {
     console.log(
       [
         "%c[mock] Helpers de teste (window.nui):",
-        "  nui.open('Bank')                                     // abre o painel numa página",
+        "  nui.open('Home')                                     // abre o painel numa página",
         "  nui.close()                                          // fecha",
         "  nui.notify('verde', 'Título', 'Mensagem')            // toast verde",
         "  nui.notify('vermelho', 'Erro', 'Algo deu errado')    // toast vermelho",
@@ -489,5 +522,16 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   // Espera o mount/listeners (useNuiEvent registra no onMounted).
-  setTimeout(seed, 50);
+  setTimeout(seed, 250);
+
+  // Simula uma mensagem chegando de outro membro da organização.
+  setTimeout(() => {
+    send("OrganizationMessage", {
+      Id: 3,
+      Passport: 1042,
+      Name: "Ana Souza",
+      Message: "Lembrete: reunião geral hoje às 20h.",
+      CreatedAt: Math.floor(Date.now() / 1000),
+    });
+  }, 5000);
 }

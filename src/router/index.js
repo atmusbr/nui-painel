@@ -13,9 +13,11 @@ import Ranking from "@views/Ranking.vue";
 import Perks from "@views/Perks.vue";
 import Permissions from "@views/Permissions.vue";
 import Webhooks from "@views/Webhooks.vue";
+import Home from "@views/Home.vue";
 
 const routes = [
-  { path: "/", name: "Announcements", component: Announcements },
+  { path: "/", name: "Home", component: Home },
+  { path: "/Announcements", name: "Announcements", component: Announcements },
   { path: "/Members", name: "Members", component: Members },
   { path: "/Goals", name: "Goals", component: Goals },
   { path: "/Bank", name: "Bank", component: Bank },
