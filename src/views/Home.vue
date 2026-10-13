@@ -34,6 +34,7 @@ const memberCount = ref(0);
 const onlineCount = ref(0);
 const balance = ref(0);
 const goalCount = ref(null);
+const goalSummary = ref(null);
 const presetCount = ref(null);
 const previewOnly = import.meta.env.DEV;
 const radioFrequency = ref(previewOnly ? "180 MHz" : "");
@@ -255,6 +256,35 @@ const statCards = computed(() => [
   },
 ]);
 
+const homeGoals = computed(() => {
+  const summary = goalSummary.value;
+  if (!summary) return [];
+
+  return Object.entries(summary.Items || {}).map(([key, total]) => ({
+    name: theme.value.items?.[key]?.Name || key,
+    amount: Math.min(Math.max(0, Number(summary.Progress?.[key] || 0)), Math.max(0, Number(total || 0))),
+    total: Math.max(0, Number(total || 0)),
+  }));
+});
+
+const homeGoalProgress = computed(() => {
+  const total = homeGoals.value.reduce((sum, goal) => sum + goal.total, 0);
+  if (!total) return 0;
+  const amount = homeGoals.value.reduce((sum, goal) => sum + goal.amount, 0);
+  return Math.min(100, Math.floor((amount / total) * 100));
+});
+
+const homeGoalCompleted = computed(() =>
+  homeGoals.value.filter((goal) => goal.total > 0 && goal.amount >= goal.total).length,
+);
+
+const formatGoalTime = (seconds) => {
+  const value = Math.max(0, Number(seconds) || 0);
+  const hours = Math.floor(value / 3600);
+  const minutes = Math.floor((value % 3600) / 60);
+  return `${hours}h ${minutes.toString().padStart(2, "0")}min`;
+};
+
 onMounted(() => {
   fetchNui("Home")
     .then((result) => {
@@ -276,7 +306,10 @@ onMounted(() => {
       }
 
       if (result.Bank) balance.value = Number(result.Bank.Balance) || 0;
-      if (result.Goals) goalCount.value = Number(result.Goals.Count) || 0;
+      if (result.Goals) {
+        goalCount.value = Number(result.Goals.Count) || 0;
+        goalSummary.value = result.Goals.Summary || null;
+      }
       if (result.Presets) presetCount.value = Number(result.Presets.Count) || 0;
       if (result.Settings) organizationSettings.value = normalizeSettings(result.Settings);
     })
@@ -318,9 +351,10 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="grid min-h-0 flex-1 grid-cols-3 gap-6">
-        <Container class="order-2 col-span-1 flex min-h-0 flex-col gap-3 overflow-hidden p-5">
-          <p class="px-1 text-xs font-semibold uppercase tracking-widest text-white/40">
+      <div class="grid min-h-0 flex-1 grid-cols-3 gap-5">
+        <div class="order-2 col-span-1 flex min-h-0 flex-col gap-4 overflow-hidden">
+          <Container class="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden p-5">
+          <p class="mb-1 px-1 text-xs font-semibold uppercase tracking-widest text-white/40">
             Chat da organização
           </p>
           <div ref="messagesRef" class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto scrollbar-hide">
@@ -369,9 +403,42 @@ onMounted(() => {
               <Send class="size-4" />
             </button>
           </div>
-        </Container>
+          </Container>
+        </div>
 
         <div class="order-1 col-span-2 flex min-h-0 flex-col gap-4 overflow-hidden">
+          <Container v-if="goalSummary" class="shrink-0 space-y-4 p-5">
+            <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+              <p class="px-1 text-xs font-semibold uppercase tracking-widest text-white/40">Metas</p>
+              <RouterLink :to="{ name: 'Goals' }" class="shrink-0 text-xs text-main transition-colors hover:text-mainHover">
+                Ver detalhes
+              </RouterLink>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="min-w-0">
+                <p class="text-[11px] text-white/40">Progresso</p>
+                <p class="mt-1 text-lg font-bold leading-none text-white">{{ homeGoalProgress }}%</p>
+              </div>
+              <div class="min-w-0 border-l border-white/10 pl-3">
+                <p class="text-[11px] text-white/40">Itens concluídos</p>
+                <p class="mt-1 text-lg font-bold leading-none text-white">{{ homeGoalCompleted }}/{{ homeGoals.length }}</p>
+              </div>
+              <div class="min-w-0 border-l border-white/10 pl-3">
+                <p class="text-[11px] text-white/40">Recompensa</p>
+                <p class="mt-1 truncate text-lg font-bold leading-none text-white">{{ theme.currency }}{{ formatNumber(goalSummary.Reward) }}</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3 text-xs">
+                <span class="text-white/50">Meta de hoje</span>
+                <span class="text-white/35">Reset em {{ formatGoalTime(goalSummary.SecondsLeft) }}</span>
+              </div>
+              <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div :class="['h-full rounded-full transition-all', theme.grayscale ? 'bg-white' : 'bg-main']"
+                  :style="{ width: `${homeGoalProgress}%` }"></div>
+              </div>
+            </div>
+          </Container>
           <Container class="flex min-h-0 flex-1 flex-col overflow-hidden p-5">
             <div class="mb-4">
               <div class="flex items-center justify-between gap-4">
@@ -403,7 +470,7 @@ onMounted(() => {
               </RouterLink>
             </div>
           </Container>
-          <div class="grid shrink-0 grid-cols-2 gap-2">
+          <div class="grid shrink-0 grid-cols-2 gap-3">
             <button
               class="flex h-16 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-lg bg-white/[0.025] px-2 py-2 ring-1 ring-white/5 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
               :disabled="!Number(organizationSettings.Radio)" @click="connectRadio">

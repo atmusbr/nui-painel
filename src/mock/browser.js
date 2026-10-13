@@ -177,7 +177,17 @@ if (import.meta.env.DEV && isBrowser()) {
       Announcements: callbacks.Announcements(),
       Members: callbacks.Members(),
       Bank: { Balance: callbacks.Bank().Balance },
-      Goals: { Count: Object.keys(callbacks.Goals().Goals.Items).length },
+      Goals: {
+        Count: Object.keys(callbacks.Goals().Goals.Items).length,
+        Summary: {
+          Items: callbacks.Goals().Goals.Items,
+          Progress: callbacks.Goals().MyGoals.Items,
+          Week: callbacks.Goals().MyGoals.Week,
+          Reward: callbacks.Goals().Goals.Reward,
+          Rescued: callbacks.Goals().MyGoals.Rescued,
+          SecondsLeft: 18 * 3600 + 42 * 60,
+        },
+      },
       Presets: { Count: callbacks.Presets().List.length },
       Settings: {
         Radio: "180",
