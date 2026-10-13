@@ -14,6 +14,7 @@ import Dialog from "@components/Dialog.vue";
 import Input from "@components/Input.vue";
 import Uniform from "@icons/Uniform.vue";
 import Trash from "@icons/Trash.vue";
+import Star from "@icons/Star.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -72,7 +73,12 @@ const create = () => {
   fetchNui("CreatePreset", { Name: name.value })
     .then((result) => {
       if (result)
-        list.value.push({ Id: result, Name: name.value, Data: clothing.value });
+        list.value.push({
+          Id: result,
+          Name: name.value,
+          Data: clothing.value,
+          Featured: false,
+        });
     })
     .finally(() => toggleCreate(false));
 };
@@ -96,6 +102,15 @@ const destroy = () => {
 
 const use = () => {
   if (selectedId.value) fetchNui("ApplyPreset", { Id: selectedId.value });
+};
+
+const toggleHighlight = (preset) => {
+  const previous = preset.Featured;
+  preset.Featured = !previous;
+  fetchNui("PresetHighlight", { Id: preset.Id }).then((result) => {
+    if (typeof result !== "boolean") preset.Featured = previous;
+    else preset.Featured = result;
+  });
 };
 
 onMounted(() => {
@@ -134,14 +149,14 @@ onMounted(() => {
     </PageTitle>
     <Loading v-if="loading" text="Buscando uniformes no sistema..." />
     <Empty v-else-if="list.length <= 0" text="Nenhum uniforme cadastrado." />
-    <div v-else class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
+    <div v-else class="min-h-0 flex-1 grid grid-cols-2 gap-4 overflow-hidden">
       <div
-        class="h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-4"
+        class="min-h-0 h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-3 pr-1"
       >
         <Container
           v-for="preset in list"
           :class="[
-            'flex items-center gap-2 p-4 cursor-pointer transition-colors group text-white/50',
+            'flex min-h-14 items-center gap-3 p-4 cursor-pointer transition-colors group text-white/50',
             selectedId === preset.Id
               ? theme.grayscale
                 ? '!bg-white !text-from'
@@ -165,12 +180,24 @@ onMounted(() => {
                   : 'group-hover:text-mainText',
             ]"
           />
-          <p class="truncate">{{ preset.Name }}</p>
+          <p class="min-w-0 flex-1 truncate">{{ preset.Name }}</p>
+          <button
+            :class="[
+              'ml-auto flex size-7 shrink-0 items-center justify-center rounded-md transition-colors',
+              preset.Featured
+                ? 'fill-amber-400 text-amber-400 hover:bg-black/10'
+                : 'fill-transparent text-white/30 hover:bg-black/10 hover:text-white',
+            ]"
+            :aria-label="preset.Featured ? 'Remover destaque' : 'Adicionar destaque'"
+            @click.stop="toggleHighlight(preset)"
+          >
+            <Star class="size-4" />
+          </button>
         </Container>
       </div>
       <Container
         v-if="selectedPreset"
-        class="space-y-4 flex flex-col p-4 overflow-hidden"
+        class="min-h-0 space-y-4 flex flex-col p-4 overflow-hidden"
       >
         <label class="text-white/50 text-xs pointer-events-none"
           >Dados do uniforme</label

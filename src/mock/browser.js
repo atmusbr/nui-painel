@@ -166,6 +166,7 @@ if (import.meta.env.DEV && isBrowser()) {
   let announcementId = 100;
   let tagId = 100;
   let presetId = 100;
+  let presetHighlights = [1, 2, 3, 4];
 
   const ok = () => ({}); // resposta truthy genérica para ações.
 
@@ -188,11 +189,7 @@ if (import.meta.env.DEV && isBrowser()) {
           SecondsLeft: 18 * 3600 + 42 * 60,
         },
       },
-      Presets: { Count: callbacks.Presets().List.length },
-      Settings: {
-        Radio: "180",
-        Discord: "https://discord.gg/atmus",
-      },
+      Presets: callbacks.Presets().List.filter((preset) => preset.Featured).slice(0, 4),
       Chat: [
         {
           Id: 1,
@@ -215,8 +212,6 @@ if (import.meta.env.DEV && isBrowser()) {
     Avatar: () => null,
 
     Config: () => ({ GoalsItems: GOALS_ITEMS }),
-    SaveSettings: (body) => (console.log("[mock] SaveSettings", body), true),
-    ConnectRadio: (body) => (console.log("[mock] ConnectRadio", body), true),
 
     // ---- Membros / Ranking ----
     Members: () => ({ Members: MEMBERS, Max: 30, Online: 4 }),
@@ -363,10 +358,63 @@ if (import.meta.env.DEV && isBrowser()) {
             pants: { item: 24, texture: 3 },
           },
         },
-      ],
+        {
+          Id: 3,
+          Name: "Policiamento Ostensivo",
+          Data: {
+            tshirt: { item: 15, texture: 0 },
+            torso: { item: 35, texture: 1 },
+            pants: { item: 24, texture: 0 },
+          },
+        },
+        {
+          Id: 4,
+          Name: "Unidade Especial",
+          Data: {
+            tshirt: { item: 18, texture: 2 },
+            torso: { item: 40, texture: 0 },
+            vest: { item: 12, texture: 1 },
+          },
+        },
+        {
+          Id: 5,
+          Name: "Cerimônia",
+          Data: {
+            tshirt: { item: 20, texture: 0 },
+            pants: { item: 28, texture: 0 },
+            shoes: { item: 12, texture: 0 },
+          },
+        },
+        {
+          Id: 6,
+          Name: "Treinamento",
+          Data: {
+            tshirt: { item: 10, texture: 1 },
+            torso: { item: 30, texture: 0 },
+            pants: { item: 22, texture: 2 },
+          },
+        },
+      ].map((preset) => ({
+        ...preset,
+        Featured: presetHighlights.includes(preset.Id),
+      })),
     }),
     CreatePreset: (b) => (console.log("[mock] CreatePreset", b), ++presetId),
     DestroyPreset: (b) => (console.log("[mock] DestroyPreset", b), true),
+    PresetHighlight: (b) => {
+      const id = Number(b?.Id);
+      const isFeatured = presetHighlights.includes(id);
+      if (isFeatured) {
+        presetHighlights = presetHighlights.filter((presetId) => presetId !== id);
+      } else if (presetHighlights.length < 4) {
+        presetHighlights = [...presetHighlights, id];
+      } else {
+        return false;
+      }
+
+      console.log("[mock] PresetHighlight", b);
+      return !isFeatured;
+    },
     ApplyPreset: (b) => (console.log("[mock] ApplyPreset", b), true),
 
     // ---- Permissões ----

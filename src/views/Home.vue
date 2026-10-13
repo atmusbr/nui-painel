@@ -6,25 +6,16 @@ import formatDate from "@utils/formatDate";
 import { formatNumber } from "@utils/formatNumber";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { notify } from "@stores/notifications";
 import { useNuiEvent } from "@composables/useNuiEvent";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import Empty from "@components/Empty.vue";
-import ButtonNew from "@components/ButtonNew.vue";
-import Dialog from "@components/Dialog.vue";
-import Input from "@components/Input.vue";
 import Grid from "@icons/Grid.vue";
-import Announcements from "@icons/Announcements.vue";
 import Users from "@icons/Users.vue";
 import Money from "@icons/Money.vue";
-import Goals from "@icons/Goals.vue";
-import Radio from "@icons/Radio.vue";
-import Discord from "@icons/Discord.vue";
 import Uniform from "@icons/Uniform.vue";
 import Send from "@icons/Send.vue";
-import Edit from "@icons/Edit.vue";
 
 const settings = useSettingsStore();
 const loading = ref(true);
@@ -33,21 +24,12 @@ const members = ref([]);
 const memberCount = ref(0);
 const onlineCount = ref(0);
 const balance = ref(0);
-const goalCount = ref(null);
 const goalSummary = ref(null);
-const presetCount = ref(null);
+const homePresets = ref([]);
 const previewOnly = import.meta.env.DEV;
-const radioFrequency = ref(previewOnly ? "180 MHz" : "");
 const message = ref("");
 const chatBusy = ref(false);
 const messagesRef = ref(null);
-const showSettings = ref(false);
-const settingsLoading = ref(false);
-const organizationSettings = ref({
-  Radio: "",
-  Discord: "",
-});
-const editSettings = ref(null);
 const chatMessages = ref(
   previewOnly
     ? [
@@ -113,55 +95,6 @@ const normalizeChatMessage = (chat, index = 0) => ({
   CreatedAt: Number(chat.CreatedAt) || 0,
 });
 
-const normalizeSettings = (data = {}) => {
-  return {
-    Radio: data.Radio ?? "",
-    Discord: data.Discord ?? "",
-  };
-};
-
-const openSettings = () => {
-  editSettings.value = normalizeSettings(organizationSettings.value);
-  showSettings.value = true;
-};
-
-const closeSettings = () => {
-  if (!settingsLoading.value) showSettings.value = false;
-};
-
-const isDiscordLink = (value) =>
-  /^(https:\/\/discord\.gg\/|https:\/\/discord\.com\/invite\/)[\w-]+$/i.test(
-    String(value || "").trim(),
-  );
-
-const saveSettings = () => {
-  if (settingsLoading.value || !editSettings.value) return;
-
-  editSettings.value.Discord = String(editSettings.value.Discord || "").trim();
-  if (!isDiscordLink(editSettings.value.Discord)) {
-    return void notify({
-      type: "vermelho",
-      title: "Convite inválido",
-      text: "Informe um link de convite válido.",
-    });
-  }
-
-  if (previewOnly) {
-    organizationSettings.value = normalizeSettings(editSettings.value);
-    showSettings.value = false;
-    return;
-  }
-
-  settingsLoading.value = true;
-  fetchNui("SaveSettings", editSettings.value)
-    .then((result) => {
-      if (!result) return;
-      organizationSettings.value = normalizeSettings(editSettings.value);
-      showSettings.value = false;
-    })
-    .finally(() => (settingsLoading.value = false));
-};
-
 useNuiEvent("Message", (payload) => {
   if (!payload) return;
   chatMessages.value.push(normalizeChatMessage(payload, chatMessages.value.length));
@@ -202,26 +135,8 @@ const sendChatMessage = () => {
     .finally(() => (chatBusy.value = false));
 };
 
-const connectRadio = () => {
-  const frequency = Number(organizationSettings.value.Radio);
-  if (!frequency) return;
-  if (previewOnly) {
-    radioFrequency.value = `${frequency} MHz conectado`;
-    return;
-  }
-
-  fetchNui("ConnectRadio", { Frequency: frequency });
-};
-
-const openDiscord = () => {
-  const link = String(organizationSettings.value.Discord || "").trim();
-  if (!isDiscordLink(link)) return;
-
-  if (typeof window.invokeNative === "function") {
-    window.invokeNative("openUrl", link);
-  } else {
-    window.open(link, "_blank", "noopener,noreferrer");
-  }
+const applyPreset = (id) => {
+  if (id) fetchNui("ApplyPreset", { Id: id });
 };
 
 watch(
@@ -232,8 +147,8 @@ watch(
 const statCards = computed(() => [
   {
     title: "Membros",
-    value: memberCount.value,
-    detail: `${onlineCount.value} online agora`,
+    value: `${onlineCount.value}/${memberCount.value}`,
+    detail: "Membros online",
     icon: Users,
   },
   {
@@ -241,18 +156,6 @@ const statCards = computed(() => [
     value: `${theme.value.currency ?? "$"} ${formatNumber(balance.value)}`,
     detail: "Saldo da organização",
     icon: Money,
-  },
-  {
-    title: "Metas",
-    value: goalCount.value ?? "—",
-    detail: goalCount.value === null ? "Acesso não disponível" : "Metas configuradas",
-    icon: Goals,
-  },
-  {
-    title: "Uniformes",
-    value: presetCount.value ?? "—",
-    detail: presetCount.value === null ? "Acesso não disponível" : "Uniformes cadastrados",
-    icon: Uniform,
   },
 ]);
 
@@ -307,11 +210,11 @@ onMounted(() => {
 
       if (result.Bank) balance.value = Number(result.Bank.Balance) || 0;
       if (result.Goals) {
-        goalCount.value = Number(result.Goals.Count) || 0;
         goalSummary.value = result.Goals.Summary || null;
       }
-      if (result.Presets) presetCount.value = Number(result.Presets.Count) || 0;
-      if (result.Settings) organizationSettings.value = normalizeSettings(result.Settings);
+      if (result.Presets) {
+        homePresets.value = Array.isArray(result.Presets) ? result.Presets.slice(0, 4) : [];
+      }
     })
     .finally(() => {
       loading.value = false;
@@ -324,34 +227,11 @@ onMounted(() => {
   <div class="flex h-full flex-col">
     <PageTitle :icon="Grid" title="Página Inicial"
       :description="`Olá, ${settings.player.Name || 'seja bem-vindo(a)'}. Acompanhe os principais indicadores da organização.`">
-      <template #append>
-        <ButtonNew v-if="settings.player.Level === 1" text="Configurar" :icon="Edit" @click="openSettings" />
-      </template>
     </PageTitle>
 
     <Loading v-if="loading" text="Carregando resumo da organização..." />
     <div v-else class="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
-      <div class="grid shrink-0 grid-cols-4 gap-4">
-        <div v-for="card in statCards" :key="card.title" class="min-w-0">
-          <Container class="flex h-full min-w-0 items-center gap-4 px-5 py-4">
-            <div :class="[
-              'shrink-0 rounded-xl p-2.5',
-              theme.grayscale ? 'bg-white/10' : 'bg-main/10',
-            ]">
-              <component :is="card.icon" :class="[
-                'size-4',
-                theme.grayscale ? 'text-white/60' : 'text-main',
-              ]" />
-            </div>
-            <div class="min-w-0">
-              <p class="whitespace-nowrap text-xl font-bold text-white">{{ card.value }}</p>
-              <p class="truncate text-xs text-white/40">{{ card.title }}</p>
-            </div>
-          </Container>
-        </div>
-      </div>
-
-      <div class="grid min-h-0 flex-1 grid-cols-3 gap-5">
+      <div class="grid min-h-0 flex-1 grid-cols-3 gap-4">
         <div class="order-2 col-span-1 flex min-h-0 flex-col gap-4 overflow-hidden">
           <Container class="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden p-5">
           <p class="mb-1 px-1 text-xs font-semibold uppercase tracking-widest text-white/40">
@@ -407,6 +287,25 @@ onMounted(() => {
         </div>
 
         <div class="order-1 col-span-2 flex min-h-0 flex-col gap-4 overflow-hidden">
+          <div class="grid shrink-0 grid-cols-2 gap-4">
+            <div v-for="card in statCards" :key="card.title" class="min-w-0">
+              <Container class="flex h-full min-w-0 items-center gap-4 px-4 py-3.5">
+                <div :class="[
+                  'shrink-0 rounded-xl p-2.5',
+                  theme.grayscale ? 'bg-white/10' : 'bg-main/10',
+                ]">
+                  <component :is="card.icon" :class="[
+                    'size-4',
+                    theme.grayscale ? 'text-white/60' : 'text-main',
+                  ]" />
+                </div>
+                <div class="min-w-0">
+                  <p class="whitespace-nowrap text-xl font-bold text-white">{{ card.value }}</p>
+                  <p class="truncate text-xs text-white/40">{{ card.title }}</p>
+                </div>
+              </Container>
+            </div>
+          </div>
           <Container v-if="goalSummary" class="shrink-0 space-y-4 p-5">
             <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
               <p class="px-1 text-xs font-semibold uppercase tracking-widest text-white/40">Metas</p>
@@ -470,42 +369,21 @@ onMounted(() => {
               </RouterLink>
             </div>
           </Container>
-          <div class="grid shrink-0 grid-cols-2 gap-3">
-            <button
-              class="flex h-16 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-lg bg-white/[0.025] px-2 py-2 ring-1 ring-white/5 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
-              :disabled="!Number(organizationSettings.Radio)" @click="connectRadio">
-              <Radio :class="[
-                'size-5 shrink-0',
+          <div v-if="homePresets.length" class="grid shrink-0 grid-cols-4 gap-2">
+            <button v-for="preset in homePresets" :key="preset.Id"
+              class="flex h-24 min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-white/[0.025] px-2 py-2 ring-1 ring-white/5 transition-colors hover:bg-white/[0.06]"
+              @click="applyPreset(preset.Id)">
+              <Uniform :class="[
+                'size-6 shrink-0',
                 theme.grayscale ? 'text-white/50' : 'text-main',
               ]" />
-              <span class="w-full truncate text-center text-[11px] leading-tight text-white/70">
-                Conectar rádio
-              </span>
-            </button>
-            <button
-              class="flex h-16 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-lg bg-white/[0.025] px-2 py-2 ring-1 ring-white/5 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
-              :disabled="!isDiscordLink(organizationSettings.Discord)" @click="openDiscord">
-              <Discord :class="[
-                'size-5 shrink-0',
-                theme.grayscale ? 'text-white/50' : 'text-main',
-              ]" />
-              <span class="w-full truncate text-center text-[11px] leading-tight text-white/70">
-                Discord
+              <span class="w-full truncate text-center text-xs leading-tight text-white/70">
+                {{ preset.Name }}
               </span>
             </button>
           </div>
         </div>
       </div>
     </div>
-
-    <Dialog :show="showSettings && settings.player.Level === 1" title="Configurações da organização" :icon="Edit"
-      confirm-text="Salvar configurações" :loading="settingsLoading" @close="closeSettings" @confirm="saveSettings">
-      <div v-if="editSettings" class="max-h-[31rem] space-y-4 overflow-y-auto pr-1 scrollbar-hide">
-        <Input v-model="editSettings.Radio" type="number" label="Frequência do rádio (MHz)" placeholder="Ex.: 180"
-          :disabled="settingsLoading" />
-        <Input v-model="editSettings.Discord" label="Convite do Discord" placeholder="https://discord.gg/atmus"
-          :disabled="settingsLoading" />
-      </div>
-    </Dialog>
   </div>
 </template>
