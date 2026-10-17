@@ -22,6 +22,7 @@ import Chest from "@icons/Chest.vue";
 import Permissions from "@icons/Permissions.vue";
 import Logout from "@icons/Logout.vue";
 import Grid from "@icons/Grid.vue";
+import Scribble from "@icons/Scribble.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -99,28 +100,44 @@ onMounted(() => {
 <template>
   <div class="relative flex size-full items-center justify-center">
     <Transition name="fade">
-      <div v-if="settings.display" class="pointer-events-none absolute left-0 top-0 z-0 size-full bg-default">
+      <div v-if="admin.isOpen" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
+          <Scribble :class="[
+            'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
           <div :class="[
-            'absolute -top-[34.5rem] -left-[30rem] size-[60rem] opacity-40',
+            'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
             theme.grayscale
               ? 'bg-shadow-circle-grayscale'
               : 'bg-shadow-circle',
           ]" />
+          <Scribble :class="[
+            'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
           <div :class="[
-            'absolute -top-[17.5rem] -left-[15.5rem] size-[60rem] opacity-20',
+            'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
             theme.grayscale
               ? 'bg-shadow-circle-grayscale'
               : 'bg-shadow-circle',
           ]" />
+          <Scribble :class="[
+            'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
           <div :class="[
-            'absolute -bottom-[15rem] -right-[8.25rem] h-[45rem] w-[46rem] opacity-40',
+            'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
             theme.grayscale
               ? 'bg-shadow-circle-grayscale'
               : 'bg-shadow-circle',
           ]" />
+          <Scribble :class="[
+            'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
           <div :class="[
-            'absolute -bottom-[20.5rem] -right-[17.5rem] size-[60rem] opacity-20',
+            'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
             theme.grayscale
               ? 'bg-shadow-circle-grayscale'
               : 'bg-shadow-circle',
