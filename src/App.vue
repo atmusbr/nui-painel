@@ -100,7 +100,7 @@ onMounted(() => {
 <template>
   <div class="relative flex size-full items-center justify-center">
     <Transition name="fade">
-      <div v-if="admin.isOpen" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
+      <div v-if="settings.display" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
           <Scribble :class="[
             'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
