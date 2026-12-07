@@ -33,6 +33,12 @@ const sortedHistorical = computed(() =>
 
 const txInfo = (type, what) => {
   switch (type) {
+    case "Totem":
+      if ("icon" == what) return Money;
+      if ("classBg" == what) return "bg-emerald-500/20";
+      if ("classText" == what) return "text-emerald-500";
+      if ("text" == what) return "comprou no totem";
+      break;
     case "Deposit":
       if ("icon" == what) return Deposit;
       if ("classBg" == what) return "bg-green-500/20";
@@ -303,7 +309,7 @@ onMounted(() => {
               </div>
             </div>
             <p class="whitespace-nowrap">
-              {{ ["Deposit", "Fuel", "Export"].includes(tx.Type) ? "+" : "-" }}
+              {{ ["Deposit", "Fuel", "Export", "Totem"].includes(tx.Type) ? "+" : "-" }}
               {{ theme.currency }}{{ formatNumber(tx.Value) }}
             </p>
           </div>

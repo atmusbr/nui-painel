@@ -225,6 +225,12 @@ if (import.meta.env.DEV && isBrowser()) {
       Balance: 1875400,
       Historical: [
         {
+          Type: "Totem",
+          Player: { Passport: 1055, Name: "Gabriel Santos" },
+          Value: 2650,
+          Date: now() - 300,
+        },
+        {
           Type: "Deposit",
           Player: { Passport: 1042, Name: "Ana Souza" },
           Value: 50000,
